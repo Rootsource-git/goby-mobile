@@ -11,7 +11,7 @@ L'application mobile des copropriétaires de [Goby](https://github.com/Rootsourc
 
 | Onglet | Ce que voit le copropriétaire | API |
 | --- | --- | --- |
-| **Mon compte** | Solde et statut (à jour, à payer, en retard), **cylindre** de ce qui est payé sur ce qui a été appelé dans l'année, comment payer (montant dû, référence de virement et RIB à copier), historique des appels de fonds | `GET /owner/account` |
+| **Mon compte** | Solde et statut (à jour, à payer, en retard), **cercle** de ce qui est payé sur ce qui a été appelé dans l'année, comment payer (montant dû, référence de virement et RIB à copier), historique des appels de fonds | `GET /owner/account` |
 | **Dépenses** | Dépenses de l'immeuble sur 12 mois, par mois, avec la facture quand le syndic l'a jointe (les dépenses masquées par le syndic n'apparaissent pas) | `GET /owner/expenses`, `GET /owner/expenses/{id}/invoice` |
 | **Annonces** | Annonces publiées pour les copropriétaires (et le conseil syndical s'il en fait partie), dans sa langue ; ouvrir une annonce la marque lue côté syndic | `GET /owner/announcements`, `POST /owner/announcements/{id}/read` |
 | **Signaler** | Le type de souci, quelques mots, envoyer : l'incident arrive dans le back-office (canal « app »), puis le suivi de ses signalements. Sans le module Incidents, l'écran renvoie vers les numéros du syndic | `POST /owner/incidents`, `GET /owner/incidents` |
@@ -65,7 +65,7 @@ python3 scripts/i18n.py
 ```
 src/app/
   core/      configuration, connexion, appels API, langue, formats (MAD, dates), modèles
-  ui/        cylindre, états de chargement, logo, message bref
+  ui/        cercle de progression, états de chargement, logo, message bref
   pages/     accueil, cinq onglets, profil
   shell.ts   en-tête et barre d'onglets
 ```

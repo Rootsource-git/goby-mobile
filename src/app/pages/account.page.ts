@@ -5,14 +5,14 @@ import { ApiService } from '../core/api.service';
 import { GDatePipe, MadPipe, formatMad } from '../core/format';
 import { formatRib } from '../core/money';
 import type { Account } from '../core/models';
-import { CylinderComponent } from '../ui/cylinder';
+import { RingComponent } from '../ui/ring';
 import { StateComponent } from '../ui/state';
 import { ToastService, copyText } from '../ui/toast.service';
 
-/** Mon compte : ce que je dois, ce que j'ai payé cette année (cylindre) et comment payer. */
+/** Mon compte : ce que je dois, ce que j'ai payé cette année (cercle) et comment payer. */
 @Component({
   selector: 'app-account',
-  imports: [CylinderComponent, StateComponent, LucideDynamicIcon, TranslatePipe, MadPipe, GDatePipe],
+  imports: [RingComponent, StateComponent, LucideDynamicIcon, TranslatePipe, MadPipe, GDatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="screen">
@@ -31,7 +31,7 @@ import { ToastService, copyText } from '../ui/toast.service';
             }
           </div>
           <figure class="gauge">
-            <app-cylinder [value]="a.year.paid" [max]="a.year.called" [label]="gaugeLabel()" />
+            <app-ring [value]="a.year.paid" [max]="a.year.called" [label]="gaugeLabel()" />
             <figcaption>
               <strong>{{ 'account.paidIn' | translate: { year: a.year.year } }}</strong>
               <span class="num" dir="ltr">{{ a.year.paid | mad: 0 }} / {{ a.year.called | mad: 0 }}</span>
@@ -109,7 +109,7 @@ import { ToastService, copyText } from '../ui/toast.service';
     </div>
   `,
   styles: `
-    .summary { display: flex; align-items: center; gap: 12px; min-height: 210px; }
+    .summary { display: flex; align-items: center; gap: 12px; min-height: 180px; }
     .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
     .label { font-size: 14px; opacity: 0.85; font-weight: 500; }
     .amount { font-size: 34px; font-weight: 750; letter-spacing: -0.8px; line-height: 1.1; }
@@ -118,7 +118,7 @@ import { ToastService, copyText } from '../ui/toast.service';
     .status.due { background: #fff1cf; color: var(--amber-ink); }
     .due { font-size: 13px; opacity: 0.85; }
     .gauge { margin: 0; width: 118px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .gauge app-cylinder { width: 100px; }
+    .gauge app-ring { width: 104px; }
     figcaption { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 11.5px; line-height: 1.3; }
     figcaption strong { font-weight: 650; }
     figcaption .num { opacity: 0.9; white-space: normal; }
@@ -135,7 +135,7 @@ import { ToastService, copyText } from '../ui/toast.service';
     .cap::first-letter { text-transform: uppercase; }
     .amt { font-weight: 650; }
     .amt.paid { color: var(--ink-2); font-weight: 500; }
-    @media (max-width: 360px) { .amount { font-size: 28px; } .gauge { width: 100px; } .gauge app-cylinder { width: 84px; } }
+    @media (max-width: 360px) { .amount { font-size: 28px; } .gauge { width: 100px; } .gauge app-ring { width: 88px; } }
   `,
 })
 export class AccountPage {
