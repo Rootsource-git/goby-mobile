@@ -1,0 +1,175 @@
+{
+  "account": {
+    "allPaid": "Está al día",
+    "allPaidHint": "Nada que pagar por ahora.",
+    "balance": "Mi saldo",
+    "beneficiary": "Beneficiario",
+    "dueOn": "Vence el {{date}}",
+    "gaugeA11y": "{{paid}} pagados de {{called}} en {{year}}",
+    "history": "Mis cuotas",
+    "howToPay": "Cómo pagar",
+    "lateSince": "Atrasado desde el {{date}}",
+    "line": {
+      "dueOn": "A pagar antes del {{date}}",
+      "late": "Atrasado desde el {{date}}",
+      "paid": "Pagado",
+      "partial": "Quedan {{due}}"
+    },
+    "noCalls": "Todavía no hay cuotas.",
+    "paidIn": "Pagado en {{year}}",
+    "period": "Gastos de {{month}}",
+    "periods": "{{n}} cuotas pendientes",
+    "refCopied": "Referencia copiada",
+    "refHint": "Indique la referencia en el concepto de la transferencia: su pago se reconocerá automáticamente.",
+    "reference": "Referencia",
+    "rib": "Cuenta (RIB)",
+    "ribCopied": "Cuenta copiada",
+    "status": {
+      "due": "Por pagar",
+      "late": "Atrasado",
+      "ok": "Al día"
+    }
+  },
+  "common": {
+    "back": "Volver",
+    "copyFailed": "No se pudo copiar: anótelo",
+    "loadError": "No se pudo cargar. Compruebe su conexión.",
+    "optional": "opcional",
+    "retry": "Reintentar"
+  },
+  "expenses": {
+    "count": "{{n}} gastos",
+    "intro": "Cada gasto pagado por el administrador, con su factura cuando está disponible.",
+    "invoice": "Factura",
+    "invoiceError": "No se pudo abrir la factura",
+    "last12": "Últimos 12 meses",
+    "none": "No hay gastos publicados en los últimos 12 meses.",
+    "title": "Gastos del edificio"
+  },
+  "lot": {
+    "appartement": "Piso {{n}}",
+    "cave": "Trastero {{n}}",
+    "commerce": "Local {{n}}",
+    "parking": "Plaza {{n}}"
+  },
+  "news": {
+    "cat": {
+      "assemblee": "Junta",
+      "charges": "Cuotas",
+      "eau-electricite": "Agua y luz",
+      "evenement": "Evento",
+      "information": "Información",
+      "securite": "Seguridad",
+      "travaux": "Obras"
+    },
+    "machine": "Traducción automática",
+    "new": "Nuevo",
+    "none": "Todavía no hay avisos.",
+    "title": "Avisos",
+    "unread": "{{n}} sin leer"
+  },
+  "numbers": {
+    "call": "Llamar a {{name}}",
+    "cat": {
+      "ascenseur": "Averías ascensor",
+      "autre": "Contacto",
+      "conseil": "Consejo",
+      "electricite": "Electricista",
+      "gardien": "Conserje",
+      "nettoyage": "Limpieza",
+      "plomberie": "Fontanero",
+      "securite": "Seguridad",
+      "syndic": "Administrador"
+    },
+    "emergency": "Urgencias",
+    "mail": "Escribir a {{name}}",
+    "none": "{{syndic}} aún no ha publicado contactos de la residencia.",
+    "residence": "Su residencia",
+    "title": "Teléfonos útiles"
+  },
+  "profile": {
+    "council": "Consejo",
+    "f": {
+      "cellar": "Trastero",
+      "floor": "Planta",
+      "garden": "Jardín",
+      "parking": "Plaza de garaje",
+      "rooms": "Habitaciones",
+      "shares": "Cuota de participación",
+      "surface": "Superficie",
+      "terrace": "Terraza"
+    },
+    "language": "Idioma",
+    "lotHint": "¿Algún dato incorrecto? {{syndic}} puede corregirlo.",
+    "myLot": "Mi lote",
+    "signOut": "Cerrar sesión",
+    "title": "Mi perfil"
+  },
+  "report": {
+    "another": "Avisar de otra cosa",
+    "cat": {
+      "ascenseur": "Ascensor",
+      "autre": "Otro",
+      "electricite": "Electricidad, luz",
+      "espaces-verts": "Zonas verdes",
+      "nettoyage": "Limpieza",
+      "nuisances": "Ruido, molestias",
+      "parties-communes": "Portal, puertas, escaleras",
+      "piscine": "Piscina",
+      "plomberie": "Fuga, fontanería",
+      "securite": "Seguridad"
+    },
+    "common": "Zonas comunes",
+    "describe": "¿Dónde y qué?",
+    "details": "Detalles",
+    "detailsPh": "Desde cuándo, dónde exactamente…",
+    "home": "Mi vivienda",
+    "mine": "Mis avisos",
+    "noneYet": "Todavía no ha avisado de nada.",
+    "offCta": "Ver los teléfonos",
+    "offText": "{{syndic}} recibe los avisos por teléfono. Los números están en la pestaña Teléfonos.",
+    "offTitle": "Llame a su administrador",
+    "send": "Enviar al administrador",
+    "sendError": "No se pudo enviar. Inténtelo de nuevo en un momento.",
+    "sending": "Enviando…",
+    "sentText": "Su administrador ha recibido el aviso {{number}}. Siga su tramitación abajo.",
+    "sentTitle": "Aviso enviado",
+    "status": {
+      "acknowledged": "En curso",
+      "cancelled": "Cancelado",
+      "closed": "Cerrado",
+      "new": "Enviado",
+      "resolved": "Resuelto",
+      "scheduled": "Intervención prevista"
+    },
+    "title": "Avisar de un problema",
+    "titleLabel": "En pocas palabras",
+    "titlePh": "Ej.: fuga de agua en la 2.ª planta",
+    "urgent": "¿Una urgencia?",
+    "urgentLink": "Teléfonos útiles",
+    "what": "¿Cuál es el problema?",
+    "yourSyndic": "Su administrador"
+  },
+  "shell": {
+    "hello": "Hola {{name}}",
+    "nav": "Navegación",
+    "profile": "Mi perfil"
+  },
+  "tabs": {
+    "account": "Mi cuenta",
+    "expenses": "Gastos",
+    "news": "Avisos",
+    "numbers": "Teléfonos",
+    "report": "Avisar"
+  },
+  "welcome": {
+    "demo": "Ver la demo",
+    "demoNote": "Demo: Abdel Idrissi, piso 16, Résidence Signature 3.",
+    "invite": "Su administrador le envía una invitación por WhatsApp o correo para activar su acceso.",
+    "perk1": "Su saldo y sus pagos, al día",
+    "perk2": "Los gastos del edificio, con sus facturas",
+    "perk3": "¿Un problema? Avisado en tres toques",
+    "subtitle": "Lo que debe, lo que gasta el edificio y su administrador a mano.",
+    "title": "Su edificio, en el bolsillo"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "account": {
+    "allPaid": "You are up to date",
+    "allPaidHint": "Nothing to pay for now.",
+    "balance": "My balance",
+    "beneficiary": "Beneficiary",
+    "dueOn": "Due {{date}}",
+    "gaugeA11y": "{{paid}} paid out of {{called}} called in {{year}}",
+    "history": "My charge calls",
+    "howToPay": "How to pay",
+    "lateSince": "Overdue since {{date}}",
+    "line": {
+      "dueOn": "Due by {{date}}",
+      "late": "Overdue since {{date}}",
+      "paid": "Paid",
+      "partial": "{{due}} left"
+    },
+    "noCalls": "No charge calls yet.",
+    "paidIn": "Paid in {{year}}",
+    "period": "Charges for {{month}}",
+    "periods": "{{n}} charge calls to settle",
+    "refCopied": "Reference copied",
+    "refHint": "Put the reference in the transfer description: your payment will be recognised automatically.",
+    "reference": "Reference",
+    "rib": "Bank account",
+    "ribCopied": "Account number copied",
+    "status": {
+      "due": "To pay",
+      "late": "Overdue",
+      "ok": "Up to date"
+    }
+  },
+  "common": {
+    "back": "Back",
+    "copyFailed": "Could not copy: please write it down",
+    "loadError": "Could not load. Check your connection.",
+    "optional": "optional",
+    "retry": "Try again"
+  },
+  "expenses": {
+    "count": "{{n}} expenses",
+    "intro": "Every expense paid by the manager, with its invoice when available.",
+    "invoice": "Invoice",
+    "invoiceError": "The invoice could not be opened",
+    "last12": "Last 12 months",
+    "none": "No expenses published in the last 12 months.",
+    "title": "Building expenses"
+  },
+  "lot": {
+    "appartement": "Apartment {{n}}",
+    "cave": "Cellar {{n}}",
+    "commerce": "Shop {{n}}",
+    "parking": "Parking {{n}}"
+  },
+  "news": {
+    "cat": {
+      "assemblee": "General meeting",
+      "charges": "Charges",
+      "eau-electricite": "Water & power",
+      "evenement": "Event",
+      "information": "Information",
+      "securite": "Safety",
+      "travaux": "Works"
+    },
+    "machine": "Machine translated",
+    "new": "New",
+    "none": "No news yet.",
+    "title": "News",
+    "unread": "{{n}} unread"
+  },
+  "numbers": {
+    "call": "Call {{name}}",
+    "cat": {
+      "ascenseur": "Lift repair",
+      "autre": "Contact",
+      "conseil": "Owners council",
+      "electricite": "Electrician",
+      "gardien": "Caretaker",
+      "nettoyage": "Cleaning",
+      "plomberie": "Plumber",
+      "securite": "Security",
+      "syndic": "Manager"
+    },
+    "emergency": "Emergencies",
+    "mail": "Email {{name}}",
+    "none": "{{syndic}} has not published residence contacts yet.",
+    "residence": "Your residence",
+    "title": "Useful numbers"
+  },
+  "profile": {
+    "council": "Owners council",
+    "f": {
+      "cellar": "Cellar",
+      "floor": "Floor",
+      "garden": "Garden",
+      "parking": "Parking",
+      "rooms": "Rooms",
+      "shares": "Shares",
+      "surface": "Area",
+      "terrace": "Terrace"
+    },
+    "language": "Language",
+    "lotHint": "Something wrong? {{syndic}} can correct it.",
+    "myLot": "My unit",
+    "signOut": "Sign out",
+    "title": "My profile"
+  },
+  "report": {
+    "another": "Report something else",
+    "cat": {
+      "ascenseur": "Lift",
+      "autre": "Other",
+      "electricite": "Electricity, lighting",
+      "espaces-verts": "Gardens",
+      "nettoyage": "Cleaning",
+      "nuisances": "Noise, nuisance",
+      "parties-communes": "Hall, doors, stairs",
+      "piscine": "Pool",
+      "plomberie": "Leak, plumbing",
+      "securite": "Safety"
+    },
+    "common": "Common areas",
+    "describe": "Where and what?",
+    "details": "Details",
+    "detailsPh": "Since when, where exactly…",
+    "home": "My home",
+    "mine": "My reports",
+    "noneYet": "You have not reported anything yet.",
+    "offCta": "See the numbers",
+    "offText": "{{syndic}} takes reports by phone. The numbers are in the Numbers tab.",
+    "offTitle": "Call your manager",
+    "send": "Send to the manager",
+    "sendError": "Sending failed. Please try again shortly.",
+    "sending": "Sending…",
+    "sentText": "Your manager received report {{number}}. Follow its progress below.",
+    "sentTitle": "Report sent",
+    "status": {
+      "acknowledged": "In progress",
+      "cancelled": "Cancelled",
+      "closed": "Closed",
+      "new": "Sent",
+      "resolved": "Resolved",
+      "scheduled": "Visit scheduled"
+    },
+    "title": "Report an issue",
+    "titleLabel": "In a few words",
+    "titlePh": "E.g. water leak on the 2nd floor",
+    "urgent": "An emergency?",
+    "urgentLink": "Useful numbers",
+    "what": "What is the issue?",
+    "yourSyndic": "Your manager"
+  },
+  "shell": {
+    "hello": "Hello {{name}}",
+    "nav": "Navigation",
+    "profile": "My profile"
+  },
+  "tabs": {
+    "account": "Account",
+    "expenses": "Expenses",
+    "news": "News",
+    "numbers": "Numbers",
+    "report": "Report"
+  },
+  "welcome": {
+    "demo": "Try the demo",
+    "demoNote": "Demo: Abdel Idrissi, apartment 16, Résidence Signature 3.",
+    "invite": "Your manager sends you an invitation by WhatsApp or email to activate your access.",
+    "perk1": "Your balance and payments, up to date",
+    "perk2": "Building expenses, with the invoices",
+    "perk3": "An issue? Reported in three taps",
+    "subtitle": "What you owe, what the building spends, and your manager at hand.",
+    "title": "Your building, in your pocket"
+  }
+}

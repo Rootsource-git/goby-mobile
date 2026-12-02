@@ -1,0 +1,4 @@
+{
+  "apiUrl": "https://api.goby.ma/v1",
+  "auth": { "mode": "cognito", "userPoolId": "eu-west-3_XXXXXXXXX", "userPoolClientId": "XXXXXXXXXXXXXXXXXXXXXXXXXX" }
+}
