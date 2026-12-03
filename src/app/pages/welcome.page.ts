@@ -4,12 +4,11 @@ import { LucideDynamicIcon } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../core/auth.service';
 import { LANGS, LanguageService } from '../core/language.service';
-import { LogoComponent } from '../ui/logo';
 
-/** Accueil avant connexion : à quoi sert l'application, la langue, et l'entrée. */
+/** Bienvenue (maquette « Owner / Bienvenue ») : l'invitation du syndic, le lot rattaché, trois bénéfices. */
 @Component({
   selector: 'app-welcome',
-  imports: [LogoComponent, LucideDynamicIcon, TranslatePipe],
+  imports: [LucideDynamicIcon, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="wrap">
@@ -18,42 +17,49 @@ import { LogoComponent } from '../ui/logo';
           <button type="button" role="radio" [attr.aria-checked]="lang.current() === l.code" [class.on]="lang.current() === l.code" (click)="lang.use(l.code)">{{ l.code.toUpperCase() }}</button>
         }
       </div>
-      <div class="brand">
-        <app-logo class="logo" />
-        <h1>{{ 'welcome.title' | translate }}</h1>
-        <p>{{ 'welcome.subtitle' | translate }}</p>
-      </div>
+      <span class="tile"><svg lucideIcon="building" [size]="26"></svg></span>
+      <h1>{{ 'welcome.title' | translate }}</h1>
+      <p class="lead">{{ (auth.mode() === 'dev' ? 'welcome.leadDemo' : 'welcome.lead') | translate }}</p>
+      @if (auth.mode() === 'dev') {
+        <div class="lot">
+          <span class="lot-ic"><svg lucideIcon="file-text" [size]="20"></svg></span>
+          <span><small>{{ 'welcome.yourLot' | translate }}</small><b>{{ 'welcome.demoLot' | translate }}</b></span>
+        </div>
+      }
       <ul class="perks">
-        <li><span class="ic"><svg lucideIcon="wallet" [size]="20"></svg></span><span>{{ 'welcome.perk1' | translate }}</span></li>
-        <li><span class="ic"><svg lucideIcon="receipt-text" [size]="20"></svg></span><span>{{ 'welcome.perk2' | translate }}</span></li>
-        <li><span class="ic"><svg lucideIcon="wrench" [size]="20"></svg></span><span>{{ 'welcome.perk3' | translate }}</span></li>
+        <li><span class="ic"><svg lucideIcon="credit-card" [size]="16"></svg></span>{{ 'welcome.perk1' | translate }}</li>
+        <li><span class="ic"><svg lucideIcon="message-square" [size]="16"></svg></span>{{ 'welcome.perk2' | translate }}</li>
+        <li><span class="ic"><svg lucideIcon="bell" [size]="16"></svg></span>{{ 'welcome.perk3' | translate }}</li>
       </ul>
       <div class="cta">
         @if (auth.mode() === 'dev') {
-          <button class="btn white block" type="button" (click)="demo()">{{ 'welcome.demo' | translate }}</button>
-          <p class="note">{{ 'welcome.demoNote' | translate }}</p>
+          <button class="btn white block" type="button" (click)="start()">{{ 'welcome.start' | translate }}</button>
+          <p class="foot">{{ 'welcome.demoNote' | translate }}</p>
         } @else {
-          <p class="note strong"><svg lucideIcon="mail" [size]="18"></svg>{{ 'welcome.invite' | translate }}</p>
+          <p class="foot strong"><svg lucideIcon="mail" [size]="18"></svg>{{ 'welcome.invite' | translate }}</p>
         }
       </div>
     </div>
   `,
   styles: `
-    :host { display: block; min-height: 100dvh; background: linear-gradient(160deg, #0b3b37 0%, #0d554e 45%, #17786b 100%); color: #fff; }
-    .wrap { max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; gap: 26px; padding: calc(16px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom)); }
+    :host { display: block; min-height: 100dvh; background: linear-gradient(160deg, #0d554e 0%, #083338 75%); color: #fff; }
+    .wrap { max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; gap: 18px; padding: calc(16px + env(safe-area-inset-top)) 28px calc(28px + env(safe-area-inset-bottom)); }
     .langs { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
-    .langs button { min-width: 44px; min-height: 36px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #fff; font-size: 12px; font-weight: 700; }
+    .langs button { min-width: 44px; min-height: 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #fff; font-size: 12px; font-weight: 700; }
     .langs button.on { background: #fff; color: var(--primary); border-color: #fff; }
-    .brand { display: flex; flex-direction: column; gap: 12px; margin-top: 4vh; }
-    .logo { width: 64px; height: 64px; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.25)); }
-    h1 { font-size: 30px; letter-spacing: -0.6px; }
-    .brand p { font-size: 16px; opacity: 0.85; }
-    .perks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-    .perks li { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.09); border-radius: 16px; padding: 12px 14px; font-weight: 550; }
-    .ic { width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,0.14); display: grid; place-items: center; flex: none; }
-    .cta { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
-    .note { font-size: 13px; opacity: 0.8; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .note.strong { font-size: 15px; opacity: 1; background: rgba(255,255,255,0.1); border-radius: 14px; padding: 14px; }
+    .tile { width: 64px; height: 64px; border-radius: 18px; background: rgba(255,255,255,0.12); display: grid; place-items: center; margin-top: 4vh; }
+    h1 { font-size: 30px; line-height: 36px; letter-spacing: -0.6px; font-weight: 700; }
+    .lead { font-size: 15px; line-height: 22px; color: var(--hero-sub); }
+    .lot { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.1); border-radius: 18px; padding: 16px; }
+    .lot-ic { width: 40px; height: 40px; border-radius: 12px; background: #fff; color: var(--primary); display: grid; place-items: center; flex: none; }
+    .lot small { display: block; font-size: 12px; color: var(--hero-sub); }
+    .lot b { display: block; font-size: 16px; line-height: 21px; }
+    .perks { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+    .perks li { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; line-height: 19px; }
+    .ic { width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.12); display: grid; place-items: center; flex: none; }
+    .cta { margin-top: auto; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; }
+    .foot { font-size: 13px; color: var(--hero-sub); text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .foot.strong { font-size: 15px; color: #fff; background: rgba(255,255,255,0.1); border-radius: 14px; padding: 14px; }
   `,
 })
 export class WelcomePage {
@@ -62,7 +68,7 @@ export class WelcomePage {
   private readonly router = inject(Router);
   protected readonly langs = LANGS;
 
-  protected demo(): void {
+  protected start(): void {
     this.auth.signInDemo();
     void this.router.navigateByUrl('/');
   }

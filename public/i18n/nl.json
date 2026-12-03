@@ -1,63 +1,136 @@
 {
-  "account": {
-    "allPaid": "U bent in orde",
-    "allPaidHint": "Er is momenteel niets te betalen.",
-    "balance": "Mijn saldo",
-    "beneficiary": "Begunstigde",
-    "dueOn": "Te betalen op {{date}}",
-    "gaugeA11y": "{{paid}} betaald van {{called}} in {{year}}",
-    "history": "Mijn oproepen",
-    "howToPay": "Hoe betalen",
-    "lateSince": "Achterstallig sinds {{date}}",
-    "line": {
-      "dueOn": "Te betalen vóór {{date}}",
-      "late": "Achterstallig sinds {{date}}",
-      "paid": "Betaald",
-      "partial": "Nog {{due}}"
+  "agenda": {
+    "allDay": "Hele dag",
+    "next": "Volgende week",
+    "none": "Nog niets gepland.",
+    "off": "Uw syndicus gebruikt de agenda nog niet.",
+    "prev": "Vorige week",
+    "subtitle": "De data van uw gebouw",
+    "thisWeek": "Deze week",
+    "upcoming": "Komende activiteiten",
+    "week": "Week"
+  },
+  "building": {
+    "announcement": "Bericht",
+    "elevators": "liften",
+    "floors": "verdiepingen",
+    "invoice": "Factuur",
+    "invoiceError": "De factuur kon niet worden geopend",
+    "lots": "kavels",
+    "noCall": "Nog geen oproepen dit jaar",
+    "noSpend": "Geen uitgaven gepubliceerd dit jaar.",
+    "ofCalled": "van {{called}} opgevraagd · nog {{rest}}",
+    "overCalled": "{{rest}} boven de {{called}} opgevraagd",
+    "quarter": "+{{amount}} dit kwartaal",
+    "recent": "Recente uitgaven",
+    "reserve": "Reservefonds",
+    "reserveLong": "Reservefonds voor werken (opgevraagd)",
+    "rubric": {
+      "autres": "Overige",
+      "autres-depenses": "Andere uitgaven",
+      "frais-bancaires": "Bankkosten",
+      "travaux-ag": "Werken goedgekeurd door de AV"
     },
-    "noCalls": "Nog geen oproepen.",
-    "paidIn": "Betaald in {{year}}",
-    "period": "Kosten van {{month}}",
-    "periods": "{{n}} oproepen te betalen",
-    "refCopied": "Referentie gekopieerd",
-    "refHint": "Vermeld de referentie in de omschrijving: uw betaling wordt automatisch herkend.",
-    "reference": "Referentie",
-    "rib": "Rekening (RIB)",
-    "ribCopied": "Rekeningnummer gekopieerd",
-    "status": {
-      "due": "Te betalen",
-      "late": "Achterstallig",
-      "ok": "In orde"
-    }
+    "spentShort": "Budget {{year}} gebruikt",
+    "spentTitle": "Budget {{year}} · uitgegeven",
+    "subtitle": "Alles over uw residentie",
+    "tab": {
+      "documents": "Documenten",
+      "finances": "Financiën",
+      "news": "Berichten",
+      "overview": "Overzicht"
+    },
+    "whereMoney": "Waar het geld naartoe gaat"
   },
   "common": {
     "back": "Terug",
+    "copy": "Kopiëren",
     "copyFailed": "Kopiëren mislukt: noteer het zelf",
+    "less": "Minder",
     "loadError": "Laden mislukt. Controleer uw verbinding.",
-    "optional": "optioneel",
-    "retry": "Opnieuw"
+    "retry": "Opnieuw",
+    "seeAll": "Alles zien",
+    "seeAllN": "Alles zien ({{n}})",
+    "yourSyndic": "Uw syndicus"
   },
-  "expenses": {
-    "count": "{{n}} uitgaven",
-    "intro": "Elke uitgave van de syndicus, met de factuur als die er is.",
-    "invoice": "Factuur",
-    "invoiceError": "De factuur kon niet worden geopend",
-    "last12": "Laatste 12 maanden",
-    "none": "Geen uitgaven in de laatste 12 maanden.",
-    "title": "Uitgaven van het gebouw"
+  "contacts": {
+    "call": "{{name}} bellen",
+    "emergency": "Noodnummers",
+    "mail": "{{name}} mailen",
+    "none": "{{syndic}} heeft nog geen contacten gepubliceerd.",
+    "residence": "Uw residentie",
+    "services": "Herstellingen en diensten",
+    "sos": {
+      "gendarmerie": "Gendarmerie",
+      "police": "Politie",
+      "protection-civile": "Brandweer",
+      "samu": "Ambulance"
+    },
+    "tap": "Tik om te bellen",
+    "title": "Contacten"
+  },
+  "docs": {
+    "all": "Alle",
+    "cat": {
+      "assemblee": "Vergaderingen",
+      "assurance": "Verzekering",
+      "autre": "Andere",
+      "comptes": "Rekeningen",
+      "contrats": "Contracten",
+      "reglement": "Reglement",
+      "travaux": "Werken"
+    },
+    "download": "Downloaden",
+    "error": "Het document kon niet worden geopend",
+    "kb": "KB",
+    "mb": "MB",
+    "none": "Nog geen documenten.",
+    "off": "Uw syndicus deelt nog geen documenten in de app.",
+    "search": "Document zoeken"
+  },
+  "home": {
+    "charges": "Mijn kosten",
+    "dueBy": "Te betalen vóór {{date}}",
+    "hello": "Hallo {{name}} 👋",
+    "history": "Geschiedenis",
+    "lateSince": "Achterstallig sinds {{date}}",
+    "next": "Volgende vervaldag",
+    "noDebt": "Niets openstaand · Bedankt {{name}}",
+    "noReport": "Een probleem in het gebouw?",
+    "noReportHint": "Meld het in drie tikken",
+    "nothingDue": "Niets te betalen",
+    "paidIn": "Betaald in {{year}}",
+    "pay": "Betalen",
+    "reports": "Mijn meldingen",
+    "ringA11y": "{{paid}} betaald van {{called}} in {{year}}",
+    "short": {
+      "agenda": "Agenda",
+      "contacts": "Contacten",
+      "documents": "Documenten",
+      "report": "Melden"
+    },
+    "upcoming": "Binnenkort"
   },
   "lot": {
-    "appartement": "Appartement {{n}}",
-    "cave": "Kelder {{n}}",
-    "commerce": "Winkel {{n}}",
-    "parking": "Parking {{n}}"
+    "short": {
+      "appartement": "App. {{n}}",
+      "cave": "Kelder {{n}}",
+      "commerce": "Winkel {{n}}",
+      "parking": "Parking {{n}}"
+    },
+    "type": {
+      "appartement": "Appartement",
+      "cave": "Kelder",
+      "commerce": "Winkel",
+      "parking": "Parking"
+    }
   },
   "news": {
     "cat": {
       "assemblee": "Vergadering",
       "charges": "Kosten",
       "eau-electricite": "Water en stroom",
-      "evenement": "Evenement",
+      "evenement": "Leven in het gebouw",
       "information": "Informatie",
       "securite": "Veiligheid",
       "travaux": "Werken"
@@ -65,33 +138,73 @@
     "machine": "Automatisch vertaald",
     "new": "Nieuw",
     "none": "Nog geen berichten.",
-    "title": "Berichten",
-    "unread": "{{n}} ongelezen"
+    "title": "Berichten"
   },
-  "numbers": {
-    "call": "{{name}} bellen",
-    "cat": {
-      "ascenseur": "Liftherstelling",
-      "autre": "Contact",
-      "conseil": "Raad van mede-eigenaars",
-      "electricite": "Elektricien",
-      "gardien": "Conciërge",
-      "nettoyage": "Schoonmaak",
-      "plomberie": "Loodgieter",
-      "securite": "Beveiliging",
-      "syndic": "Syndicus"
+  "paid": {
+    "amount": "Bedrag",
+    "delay": "Gebruikelijke termijn",
+    "delayValue": "1 à 2 werkdagen",
+    "home": "Terug naar home",
+    "pending": "Wacht op ontvangst",
+    "status": "Status",
+    "text": "Bedankt {{name}}. Zodra de bank uw overschrijving ontvangt, wordt ze automatisch herkend en verschijnt ze bij Betalingen.",
+    "title": "Overschrijving gemeld"
+  },
+  "pay": {
+    "amount": "Te betalen bedrag",
+    "backPayments": "Terug naar betalingen",
+    "before": "Vóór {{date}}",
+    "beneficiary": "Begunstigde",
+    "card": "Bankkaart",
+    "cardHint": "Onmiddellijke betaling",
+    "copied": "Begunstigde gekopieerd",
+    "details": "Gegevens voor de overschrijving",
+    "done": "Ik heb overgeschreven",
+    "doneHint": "Uw syndicus bevestigt zodra ze op het uittreksel staat",
+    "error": "Melden mislukt. Probeer het zo opnieuw.",
+    "method": "Betaalwijze",
+    "refHint": "Met de referentie wordt uw betaling automatisch herkend, zonder tussenkomst van de syndicus.",
+    "reference": "Referentie · vermelden in de omschrijving",
+    "referenceShort": "Referentie",
+    "rib": "Rekening (RIB)",
+    "ribCopied": "Rekeningnummer gekopieerd",
+    "sending": "Verzenden…",
+    "soon": "Binnenkort",
+    "title": "Mijn kosten betalen",
+    "transfer": "Overschrijving",
+    "transferHint": "Gratis · ontvangen binnen 1 à 2 dagen"
+  },
+  "payments": {
+    "balance": "Mijn saldo",
+    "before": "vóór {{date}}",
+    "calls": "{{n}} oproepen te betalen",
+    "chargesOf": "Kosten van {{month}}",
+    "declared": "Overschrijving gemeld op {{date}} · wacht op ontvangst",
+    "history": "Geschiedenis",
+    "inDays": "Over {{n}} dagen",
+    "line": {
+      "dueOn": "Te betalen vóór {{date}}",
+      "late": "Achterstallig sinds {{date}}",
+      "paid": "Betaald",
+      "partial": "Nog {{due}}"
     },
-    "emergency": "Noodnummers",
-    "mail": "{{name}} mailen",
-    "none": "{{syndic}} heeft nog geen contacten gepubliceerd.",
-    "residence": "Uw residentie",
-    "title": "Nuttige nummers"
+    "next": "Volgende vervaldag",
+    "noCalls": "Nog geen oproepen.",
+    "nothing": "U bent in orde: momenteel niets te betalen.",
+    "paidIn": "Betaald in {{year}}",
+    "payAmount": "{{amount}} betalen",
+    "received": "Betaald",
+    "refCopied": "Referentie gekopieerd",
+    "reference": "Referentie van de overschrijving",
+    "settled": "{{n}} oproepen betaald",
+    "today": "Vandaag",
+    "unpaid": "Achterstallig"
   },
   "profile": {
+    "contactSyndic": "Syndicus contacteren",
     "council": "Raad van mede-eigenaars",
     "f": {
       "cellar": "Kelder",
-      "floor": "Verdieping",
       "garden": "Tuin",
       "parking": "Parking",
       "rooms": "Kamers",
@@ -99,36 +212,41 @@
       "surface": "Oppervlakte",
       "terrace": "Terras"
     },
+    "floorN": "{{n}}e verdieping",
     "language": "Taal",
     "lotHint": "Iets onjuist? {{syndic}} kan het aanpassen.",
     "myLot": "Mijn kavel",
+    "owner": "Mede-eigenaar",
+    "prefs": "Voorkeuren",
     "signOut": "Afmelden",
-    "title": "Mijn profiel"
+    "subtitle": "Uw gegevens en voorkeuren"
   },
   "report": {
     "another": "Iets anders melden",
     "cat": {
       "ascenseur": "Lift",
       "autre": "Andere",
-      "electricite": "Elektriciteit, licht",
+      "electricite": "Elektriciteit",
       "espaces-verts": "Groen",
       "nettoyage": "Netheid",
       "nuisances": "Lawaai, overlast",
-      "parties-communes": "Hal, deuren, trappen",
+      "parties-communes": "Gemeenschappelijk",
       "piscine": "Zwembad",
-      "plomberie": "Lek, sanitair",
+      "plomberie": "Waterlek",
       "securite": "Veiligheid"
     },
     "common": "Gemeenschappelijk",
-    "describe": "Waar en wat?",
-    "details": "Details",
-    "detailsPh": "Sinds wanneer, waar precies…",
+    "describe": "Beschrijf het probleem",
+    "describePh": "Bv. waterlek in parking -1 sinds vanochtend",
+    "details": "Waar en wat?",
+    "detailsHint": "Beschrijf het probleem in een paar woorden",
     "home": "Mijn woning",
     "mine": "Mijn meldingen",
     "noneYet": "U hebt nog niets gemeld.",
-    "offCta": "Nummers bekijken",
-    "offText": "{{syndic}} neemt meldingen telefonisch aan. De nummers staan in het tabblad Nummers.",
+    "offCta": "Contacten bekijken",
+    "offText": "{{syndic}} neemt meldingen telefonisch aan. De nummers staan bij Contacten.",
     "offTitle": "Bel uw syndicus",
+    "pick": "Kies een categorie",
     "send": "Naar de syndicus sturen",
     "sendError": "Verzenden mislukt. Probeer het zo opnieuw.",
     "sending": "Verzenden…",
@@ -142,34 +260,40 @@
       "resolved": "Opgelost",
       "scheduled": "Ingepland"
     },
+    "step1": "Categorie",
+    "step2": "Details",
+    "step3": "Bevestiging",
+    "summaryEmpty": "Kies een categorie en beschrijf het probleem",
     "title": "Probleem melden",
-    "titleLabel": "In een paar woorden",
-    "titlePh": "Bv. waterlek op de 2e verdieping",
-    "urgent": "Een noodgeval?",
-    "urgentLink": "Nuttige nummers",
-    "what": "Wat is het probleem?",
-    "yourSyndic": "Uw syndicus"
+    "what": "Waar gaat het om?"
   },
   "shell": {
-    "hello": "Hallo {{name}}",
-    "nav": "Navigatie",
-    "profile": "Mijn profiel"
+    "nav": "Navigatie"
+  },
+  "status": {
+    "due": "Te betalen",
+    "late": "Achterstallig",
+    "ok": "In orde"
   },
   "tabs": {
-    "account": "Rekening",
-    "expenses": "Uitgaven",
-    "news": "Berichten",
-    "numbers": "Nummers",
-    "report": "Melden"
+    "agenda": "Agenda",
+    "building": "Mijn gebouw",
+    "buildingTab": "Gebouw",
+    "home": "Home",
+    "payments": "Betalingen",
+    "profile": "Profiel"
   },
   "welcome": {
-    "demo": "Demo bekijken",
-    "demoNote": "Demo: Abdel Idrissi, appartement 16, Résidence Signature 3.",
+    "demoLot": "Appartement 16 · 2e verdieping · Marrakech",
+    "demoNote": "Demo: account van Abdel Idrissi, Résidence Signature 3.",
     "invite": "Uw syndicus stuurt u een uitnodiging via WhatsApp of e-mail om uw toegang te activeren.",
-    "perk1": "Uw saldo en betalingen, actueel",
-    "perk2": "De uitgaven van het gebouw, met facturen",
-    "perk3": "Een probleem? Gemeld in drie tikken",
-    "subtitle": "Wat u verschuldigd bent, wat het gebouw uitgeeft, en uw syndicus binnen handbereik.",
-    "title": "Uw gebouw, in uw zak"
+    "lead": "Uw syndicus nodigt u uit in de ruimte van uw residentie.",
+    "leadDemo": "Atlas Gestion, uw syndicus, nodigt u uit in de ruimte van Résidence Signature 3.",
+    "perk1": "Betaal uw kosten en volg uw betalingen",
+    "perk2": "Meld een probleem en volg de herstelling",
+    "perk3": "Blijf op de hoogte van werken en vergaderingen",
+    "start": "Beginnen",
+    "title": "Welkom in uw residentie",
+    "yourLot": "Uw kavel"
   }
 }

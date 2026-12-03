@@ -7,7 +7,7 @@ export interface OwnerMe {
   building: { id: string; code: string; name: string; city: string; sharesTotal: number };
   lot: { id: string; number: string; type: 'appartement' | 'parking' | 'commerce' | 'cave'; floor: string; shares: number; surface?: number; rooms?: number; garden?: number; terrace?: number; parking?: string; cellar?: string };
   syndic: { name: string | null };
-  modules: { incidents: boolean; contacts: boolean };
+  modules: { incidents: boolean; contacts: boolean; documents: boolean; agenda: boolean };
 }
 
 export type CallStatus = 'paid' | 'partial' | 'unpaid';
@@ -19,6 +19,8 @@ export interface Account {
   year: { year: number; called: number; paid: number };
   /** Tout le solde dû, avec la référence de l'appel impayé le plus ancien. */
   next: { period: string; dueDate: string; amount: number; calls: number; reference: string | null } | null;
+  /** Virement déclaré dans l'application, en attente de réception. */
+  declared: { amount: number; reference: string | null; declaredAt: string } | null;
   calls: { period: string; dueDate: string; total: number; paid: number; due: number; status: CallStatus; late: boolean; reference: string | null }[];
   bank: { account: string | null; beneficiary: string };
 }
@@ -61,3 +63,41 @@ export interface Contacts {
   contacts: { id: string; name: string; category: string; role: string; phone: string | null; email: string | null; hours: string | null }[];
   syndic: { name: string | null };
 }
+
+export interface BuildingInfo {
+  building: { name: string; city: string; lots: number; floors: number; elevators: number };
+  finances: {
+    year: number;
+    /** Dépenses visibles de l'année et charges appelées sur la même année. */
+    spent: number;
+    called: number;
+    /** Fonds de réserve appelé depuis le début, et sur le trimestre en cours. */
+    reserve: { total: number; quarter: number };
+    /** Postes les plus lourds ; `label` absent pour les rubriques fixes (traduites par l'application). */
+    categories: { key: string; label: string | null; amount: number }[];
+  };
+}
+
+export interface AgendaEvent {
+  id: string;
+  title: string;
+  description: string | null;
+  date: string;
+  start: string | null;
+  end: string | null;
+  place: string | null;
+}
+
+export type DocumentCategory = 'reglement' | 'assemblee' | 'contrats' | 'assurance' | 'comptes' | 'travaux' | 'autre';
+
+export interface SharedDoc {
+  id: string;
+  title: string;
+  category: DocumentCategory;
+  publishedAt: string;
+  mime: string;
+  size: number;
+  hasArabic: boolean;
+  isNew: boolean;
+}
+
