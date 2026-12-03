@@ -12,12 +12,14 @@ export class MadPipe implements PipeTransform {
   }
 }
 
-type DateStyle = 'day' | 'long' | 'month' | 'monthShort';
+/** `period` : « novembre » dans l'année en cours, « novembre 2025 » sinon. */
+type DateStyle = 'day' | 'long' | 'month' | 'monthShort' | 'period';
 const OPTIONS: Record<DateStyle, Intl.DateTimeFormatOptions> = {
   day: { day: 'numeric', month: 'short' },
   long: { day: 'numeric', month: 'long', year: 'numeric' },
   month: { month: 'long', year: 'numeric' },
   monthShort: { month: 'short' },
+  period: { month: 'long' },
 };
 
 /** Date « AAAA-MM-JJ », « AAAA-MM » ou ISO, dans la langue de l'application. Impur : suit le changement de langue. */
@@ -29,6 +31,7 @@ export class GDatePipe implements PipeTransform {
     if (!value) return '';
     const iso = value.length === 7 ? `${value}-01` : value;
     const d = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
+    if (style === 'period' && iso.slice(0, 4) !== String(new Date().getFullYear())) style = 'month';
     return new Intl.DateTimeFormat(this.lang.locale(), { ...OPTIONS[style], timeZone: 'UTC' }).format(d);
   }
 }

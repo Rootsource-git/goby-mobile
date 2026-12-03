@@ -1,63 +1,136 @@
 {
-  "account": {
-    "allPaid": "You are up to date",
-    "allPaidHint": "Nothing to pay for now.",
-    "balance": "My balance",
-    "beneficiary": "Beneficiary",
-    "dueOn": "Due {{date}}",
-    "gaugeA11y": "{{paid}} paid out of {{called}} called in {{year}}",
-    "history": "My charge calls",
-    "howToPay": "How to pay",
-    "lateSince": "Overdue since {{date}}",
-    "line": {
-      "dueOn": "Due by {{date}}",
-      "late": "Overdue since {{date}}",
-      "paid": "Paid",
-      "partial": "{{due}} left"
+  "agenda": {
+    "allDay": "All day",
+    "next": "Next week",
+    "none": "No events planned yet.",
+    "off": "Your manager does not use the calendar yet.",
+    "prev": "Previous week",
+    "subtitle": "Your building’s dates",
+    "thisWeek": "This week",
+    "upcoming": "Upcoming events",
+    "week": "Week"
+  },
+  "building": {
+    "announcement": "Notice",
+    "elevators": "lifts",
+    "floors": "floors",
+    "invoice": "Invoice",
+    "invoiceError": "The invoice could not be opened",
+    "lots": "units",
+    "noCall": "No charge calls this year",
+    "noSpend": "No expenses published this year.",
+    "ofCalled": "of {{called}} called · {{rest}} left",
+    "overCalled": "{{rest}} above the {{called}} called",
+    "quarter": "+{{amount}} this quarter",
+    "recent": "Recent expenses",
+    "reserve": "Reserve fund",
+    "reserveLong": "Works reserve fund (called)",
+    "rubric": {
+      "autres": "Other",
+      "autres-depenses": "Other expenses",
+      "frais-bancaires": "Bank fees",
+      "travaux-ag": "Works voted at the meeting"
     },
-    "noCalls": "No charge calls yet.",
-    "paidIn": "Paid in {{year}}",
-    "period": "Charges for {{month}}",
-    "periods": "{{n}} charge calls to settle",
-    "refCopied": "Reference copied",
-    "refHint": "Put the reference in the transfer description: your payment will be recognised automatically.",
-    "reference": "Reference",
-    "rib": "Bank account",
-    "ribCopied": "Account number copied",
-    "status": {
-      "due": "To pay",
-      "late": "Overdue",
-      "ok": "Up to date"
-    }
+    "spentShort": "{{year}} budget used",
+    "spentTitle": "{{year}} budget · spent",
+    "subtitle": "Everything about your residence",
+    "tab": {
+      "documents": "Documents",
+      "finances": "Finances",
+      "news": "News",
+      "overview": "Overview"
+    },
+    "whereMoney": "Where the money goes"
   },
   "common": {
     "back": "Back",
+    "copy": "Copy",
     "copyFailed": "Could not copy: please write it down",
+    "less": "Show less",
     "loadError": "Could not load. Check your connection.",
-    "optional": "optional",
-    "retry": "Try again"
+    "retry": "Try again",
+    "seeAll": "See all",
+    "seeAllN": "See all ({{n}})",
+    "yourSyndic": "Your manager"
   },
-  "expenses": {
-    "count": "{{n}} expenses",
-    "intro": "Every expense paid by the manager, with its invoice when available.",
-    "invoice": "Invoice",
-    "invoiceError": "The invoice could not be opened",
-    "last12": "Last 12 months",
-    "none": "No expenses published in the last 12 months.",
-    "title": "Building expenses"
+  "contacts": {
+    "call": "Call {{name}}",
+    "emergency": "Emergencies",
+    "mail": "Email {{name}}",
+    "none": "{{syndic}} has not published residence contacts yet.",
+    "residence": "Your residence",
+    "services": "Repairs and services",
+    "sos": {
+      "gendarmerie": "Gendarmerie",
+      "police": "Police",
+      "protection-civile": "Fire brigade",
+      "samu": "Ambulance"
+    },
+    "tap": "Tap to call",
+    "title": "Contacts"
+  },
+  "docs": {
+    "all": "All",
+    "cat": {
+      "assemblee": "Meetings",
+      "assurance": "Insurance",
+      "autre": "Other",
+      "comptes": "Accounts",
+      "contrats": "Contracts",
+      "reglement": "Rules",
+      "travaux": "Works"
+    },
+    "download": "Download",
+    "error": "The document could not be opened",
+    "kb": "KB",
+    "mb": "MB",
+    "none": "No documents yet.",
+    "off": "Your manager does not share documents in the app yet.",
+    "search": "Search a document"
+  },
+  "home": {
+    "charges": "My charges",
+    "dueBy": "To pay by {{date}}",
+    "hello": "Hello {{name}} 👋",
+    "history": "History",
+    "lateSince": "Overdue since {{date}}",
+    "next": "Next payment",
+    "noDebt": "Nothing outstanding · Thank you {{name}}",
+    "noReport": "An issue in the building?",
+    "noReportHint": "Tell your manager in three taps",
+    "nothingDue": "Nothing to pay",
+    "paidIn": "Paid in {{year}}",
+    "pay": "Pay",
+    "reports": "My reports",
+    "ringA11y": "{{paid}} paid out of {{called}} called in {{year}}",
+    "short": {
+      "agenda": "Calendar",
+      "contacts": "Contacts",
+      "documents": "Documents",
+      "report": "Report"
+    },
+    "upcoming": "Coming up"
   },
   "lot": {
-    "appartement": "Apartment {{n}}",
-    "cave": "Cellar {{n}}",
-    "commerce": "Shop {{n}}",
-    "parking": "Parking {{n}}"
+    "short": {
+      "appartement": "Apt {{n}}",
+      "cave": "Cellar {{n}}",
+      "commerce": "Shop {{n}}",
+      "parking": "Parking {{n}}"
+    },
+    "type": {
+      "appartement": "Apartment",
+      "cave": "Cellar",
+      "commerce": "Shop",
+      "parking": "Parking"
+    }
   },
   "news": {
     "cat": {
-      "assemblee": "General meeting",
+      "assemblee": "Meeting",
       "charges": "Charges",
       "eau-electricite": "Water & power",
-      "evenement": "Event",
+      "evenement": "Building life",
       "information": "Information",
       "securite": "Safety",
       "travaux": "Works"
@@ -65,33 +138,73 @@
     "machine": "Machine translated",
     "new": "New",
     "none": "No news yet.",
-    "title": "News",
-    "unread": "{{n}} unread"
+    "title": "News"
   },
-  "numbers": {
-    "call": "Call {{name}}",
-    "cat": {
-      "ascenseur": "Lift repair",
-      "autre": "Contact",
-      "conseil": "Owners council",
-      "electricite": "Electrician",
-      "gardien": "Caretaker",
-      "nettoyage": "Cleaning",
-      "plomberie": "Plumber",
-      "securite": "Security",
-      "syndic": "Manager"
+  "paid": {
+    "amount": "Amount",
+    "delay": "Usual delay",
+    "delayValue": "1–2 business days",
+    "home": "Back to home",
+    "pending": "Awaiting receipt",
+    "status": "Status",
+    "text": "Thank you {{name}}. As soon as the bank receives your transfer, it is recognised automatically and shows in Payments.",
+    "title": "Transfer declared"
+  },
+  "pay": {
+    "amount": "Amount due",
+    "backPayments": "Back to payments",
+    "before": "By {{date}}",
+    "beneficiary": "Beneficiary",
+    "card": "Bank card",
+    "cardHint": "Instant payment",
+    "copied": "Beneficiary copied",
+    "details": "Transfer details",
+    "done": "I have made the transfer",
+    "doneHint": "Your manager confirms it as soon as it reaches the statement",
+    "error": "The declaration failed. Please try again shortly.",
+    "method": "Payment method",
+    "refHint": "The reference lets your payment be recognised automatically, with no action from the manager.",
+    "reference": "Reference · put it in the description",
+    "referenceShort": "Reference",
+    "rib": "Account (RIB)",
+    "ribCopied": "Account number copied",
+    "sending": "Sending…",
+    "soon": "Soon",
+    "title": "Pay my charges",
+    "transfer": "Bank transfer",
+    "transferHint": "No fees · received within 1–2 days"
+  },
+  "payments": {
+    "balance": "My balance",
+    "before": "by {{date}}",
+    "calls": "{{n}} charge calls to settle",
+    "chargesOf": "Charges for {{month}}",
+    "declared": "Transfer declared on {{date}} · awaiting receipt",
+    "history": "History",
+    "inDays": "In {{n}} days",
+    "line": {
+      "dueOn": "Due by {{date}}",
+      "late": "Overdue since {{date}}",
+      "paid": "Paid",
+      "partial": "{{due}} left"
     },
-    "emergency": "Emergencies",
-    "mail": "Email {{name}}",
-    "none": "{{syndic}} has not published residence contacts yet.",
-    "residence": "Your residence",
-    "title": "Useful numbers"
+    "next": "Next payment",
+    "noCalls": "No charge calls yet.",
+    "nothing": "You are up to date: nothing to pay for now.",
+    "paidIn": "Paid in {{year}}",
+    "payAmount": "Pay {{amount}}",
+    "received": "Settled",
+    "refCopied": "Reference copied",
+    "reference": "Transfer reference",
+    "settled": "{{n}} calls settled",
+    "today": "Today",
+    "unpaid": "Overdue"
   },
   "profile": {
+    "contactSyndic": "Contact the manager",
     "council": "Owners council",
     "f": {
       "cellar": "Cellar",
-      "floor": "Floor",
       "garden": "Garden",
       "parking": "Parking",
       "rooms": "Rooms",
@@ -99,36 +212,41 @@
       "surface": "Area",
       "terrace": "Terrace"
     },
+    "floorN": "floor {{n}}",
     "language": "Language",
     "lotHint": "Something wrong? {{syndic}} can correct it.",
     "myLot": "My unit",
+    "owner": "Co-owner",
+    "prefs": "Preferences",
     "signOut": "Sign out",
-    "title": "My profile"
+    "subtitle": "Your details and preferences"
   },
   "report": {
     "another": "Report something else",
     "cat": {
       "ascenseur": "Lift",
       "autre": "Other",
-      "electricite": "Electricity, lighting",
+      "electricite": "Electricity",
       "espaces-verts": "Gardens",
       "nettoyage": "Cleaning",
       "nuisances": "Noise, nuisance",
-      "parties-communes": "Hall, doors, stairs",
+      "parties-communes": "Common areas",
       "piscine": "Pool",
-      "plomberie": "Leak, plumbing",
+      "plomberie": "Water leak",
       "securite": "Safety"
     },
     "common": "Common areas",
-    "describe": "Where and what?",
-    "details": "Details",
-    "detailsPh": "Since when, where exactly…",
+    "describe": "Describe the problem",
+    "describePh": "E.g. water leak in car park -1 since this morning",
+    "details": "Where and what?",
+    "detailsHint": "Describe the problem in a few words",
     "home": "My home",
     "mine": "My reports",
     "noneYet": "You have not reported anything yet.",
-    "offCta": "See the numbers",
-    "offText": "{{syndic}} takes reports by phone. The numbers are in the Numbers tab.",
+    "offCta": "See contacts",
+    "offText": "{{syndic}} takes reports by phone. The numbers are in Contacts.",
     "offTitle": "Call your manager",
+    "pick": "Pick a category",
     "send": "Send to the manager",
     "sendError": "Sending failed. Please try again shortly.",
     "sending": "Sending…",
@@ -142,34 +260,40 @@
       "resolved": "Resolved",
       "scheduled": "Visit scheduled"
     },
+    "step1": "Category",
+    "step2": "Details",
+    "step3": "Confirmation",
+    "summaryEmpty": "Pick a category and describe the problem",
     "title": "Report an issue",
-    "titleLabel": "In a few words",
-    "titlePh": "E.g. water leak on the 2nd floor",
-    "urgent": "An emergency?",
-    "urgentLink": "Useful numbers",
-    "what": "What is the issue?",
-    "yourSyndic": "Your manager"
+    "what": "What is it about?"
   },
   "shell": {
-    "hello": "Hello {{name}}",
-    "nav": "Navigation",
-    "profile": "My profile"
+    "nav": "Navigation"
+  },
+  "status": {
+    "due": "To pay",
+    "late": "Overdue",
+    "ok": "Up to date"
   },
   "tabs": {
-    "account": "Account",
-    "expenses": "Expenses",
-    "news": "News",
-    "numbers": "Numbers",
-    "report": "Report"
+    "agenda": "Calendar",
+    "building": "My building",
+    "buildingTab": "Building",
+    "home": "Home",
+    "payments": "Payments",
+    "profile": "Profile"
   },
   "welcome": {
-    "demo": "Try the demo",
-    "demoNote": "Demo: Abdel Idrissi, apartment 16, Résidence Signature 3.",
+    "demoLot": "Apartment 16 · 2nd floor · Marrakech",
+    "demoNote": "Demo: Abdel Idrissi’s account, Résidence Signature 3.",
     "invite": "Your manager sends you an invitation by WhatsApp or email to activate your access.",
-    "perk1": "Your balance and payments, up to date",
-    "perk2": "Building expenses, with the invoices",
-    "perk3": "An issue? Reported in three taps",
-    "subtitle": "What you owe, what the building spends, and your manager at hand.",
-    "title": "Your building, in your pocket"
+    "lead": "Your manager invites you to join your residence’s space.",
+    "leadDemo": "Atlas Gestion, your manager, invites you to join the Résidence Signature 3 space.",
+    "perk1": "Pay your charges and follow your payments",
+    "perk2": "Report an issue and follow the repair",
+    "perk3": "Be told about works and meetings",
+    "start": "Get started",
+    "title": "Welcome to your residence",
+    "yourLot": "Your unit"
   }
 }

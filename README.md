@@ -7,17 +7,29 @@ L'application mobile des copropriétaires de [Goby](https://github.com/Rootsourc
 - **Capacitor 8** : coques **iOS** et **Android** générées dans `ios/` et `android/`.
 - **Cinq langues** : français, arabe (de droite à gauche), anglais, espagnol, néerlandais.
 
-## Les cinq onglets
+## Écrans (maquettes Figma « Owner / … – Mobile »)
 
-| Onglet | Ce que voit le copropriétaire | API |
+L'interface reprend les maquettes Figma de l'application copropriétaire (page « Mobile » du fichier Goby) : couleurs, typographie Inter, cartes arrondies sur fond doux, carte « héros » en dégradé vert, barre à cinq onglets. Les icônes sont celles de Lucide, la bibliothèque déjà utilisée par le back-office.
+
+| Écran | Ce que voit le copropriétaire | API |
 | --- | --- | --- |
-| **Mon compte** | Solde et statut (à jour, à payer, en retard), **cercle** de ce qui est payé sur ce qui a été appelé dans l'année, comment payer (montant dû, référence de virement et RIB à copier), historique des appels de fonds | `GET /owner/account` |
-| **Dépenses** | Dépenses de l'immeuble sur 12 mois, par mois, avec la facture quand le syndic l'a jointe (les dépenses masquées par le syndic n'apparaissent pas) | `GET /owner/expenses`, `GET /owner/expenses/{id}/invoice` |
-| **Annonces** | Annonces publiées pour les copropriétaires (et le conseil syndical s'il en fait partie), dans sa langue ; ouvrir une annonce la marque lue côté syndic | `GET /owner/announcements`, `POST /owner/announcements/{id}/read` |
-| **Signaler** | Le type de souci, quelques mots, envoyer : l'incident arrive dans le back-office (canal « app »), puis le suivi de ses signalements. Sans le module Incidents, l'écran renvoie vers les numéros du syndic | `POST /owner/incidents`, `GET /owner/incidents` |
-| **Numéros** | Urgences nationales (19, 15, 141, 177) en un geste, puis les contacts de la résidence publiés par le syndic (module Contacts) | `GET /owner/contacts` |
+| **Accueil** | Mes charges (solde, statut, **cercle** payé sur appelé de l'année, prochaine échéance, Payer), raccourcis Signaler · Documents · Agenda · Contacts, prochain événement, dernier signalement avec sa progression, fonds de réserve | `/owner/account`, `/owner/events`, `/owner/incidents`, `/owner/building` |
+| **Mon immeuble · Aperçu** | Fiche de l'immeuble (lots, étages, ascenseurs), fonds de réserve, budget de l'année utilisé, dernière annonce, derniers documents | `/owner/building`, `/owner/announcements`, `/owner/documents` |
+| **Mon immeuble · Finances** | Dépenses de l'année face aux charges appelées, « Où va l'argent » par poste du budget, fonds de réserve, dépenses récentes avec factures | `/owner/building`, `/owner/expenses` |
+| **Mon immeuble · Documents** | Recherche, filtres par catégorie, nouveautés en avant, téléchargement (l'ouverture compte côté syndic) | `/owner/documents` |
+| **Mon immeuble · Annonces** | Non lues encadrées, ouvertes d'un geste et marquées lues | `/owner/announcements` |
+| **Paiements** | Prochaine échéance (« Dans N jours », en retard), référence à copier, payé dans l'année, impayés, historique | `/owner/account` |
+| **Payer** | Montant, virement (carte « bientôt »), bénéficiaire, RIB et référence à copier, « J'ai effectué le virement » | `POST /owner/payments/declare` |
+| **Virement déclaré** | Récapitulatif « en attente de réception » ; le syndic voit la déclaration sur l'appel de fonds | — |
+| **Agenda** | Semaine avec les jours marqués, prochains événements | `/owner/events` |
+| **Profil** | Identité, mon lot (tenu par le syndic), langue, contacter le syndic, déconnexion | `/owner/me` |
+| **Signaler un souci** | Catégorie, parties communes ou logement, description, envoi ; suivi de mes signalements | `/owner/incidents` |
+| **Contacts** | Urgences 19 · 15 · 141 · 177, contacts de la résidence, dépannage et services | `/owner/contacts` |
+| **Bienvenue** | Invitation, lot rattaché, trois bénéfices, langue | — |
 
-Le **profil** (pastille en haut à droite) montre le lot en lecture seule (étage, tantièmes, surface, annexes : le syndic les tient à jour), la langue et la déconnexion.
+Les modules fermés par le syndic (Incidents, Documents, Agenda, Contacts) ne sont pas appelés : l'écran le dit simplement.
+
+Pas encore repris des maquettes : vérification par code WhatsApp et préférences de la première connexion (en attente de l'inscription Cognito), notifications, détail d'un événement d'assemblée (présence, procuration), aperçu d'un document, modification du profil, photo jointe au signalement, reçus PDF.
 
 ## Démarrer en local
 
@@ -30,7 +42,7 @@ Le **profil** (pastille en haut à droite) montre le lot en lecture seule (étag
    npm install
    npm start          # http://localhost:4300
    ```
-3. « Découvrir la démo » ouvre le compte d'**Abdel Idrissi**, appartement 16 de la Résidence Signature 3 (à jour). Pour voir un compte en retard, mettre `"user": "amrani"` dans `public/config.json` (appartement 15).
+3. « Commencer » ouvre le compte d'**Abdel Idrissi**, appartement 16 de la Résidence Signature 3 (à jour). Pour voir un compte en retard, mettre `"user": "amrani"` dans `public/config.json` (appartement 15).
 
 `public/config.json` indique l'URL de l'API et le mode de connexion (`dev` : compte de démonstration envoyé dans l'en-tête `X-Dev-User`). `public/config.example.cognito.json` montre la configuration de production.
 
@@ -64,8 +76,8 @@ python3 scripts/i18n.py
 
 ```
 src/app/
-  core/      configuration, connexion, appels API, langue, formats (MAD, dates), modèles
-  ui/        cercle de progression, états de chargement, logo, message bref
-  pages/     accueil, cinq onglets, profil
-  shell.ts   en-tête et barre d'onglets
+  core/      configuration, connexion, appels API, données partagées, langue, formats (MAD, dates), modèles
+  ui/        en-tête d'écran, cercle de progression, états de chargement, statuts, message bref
+  pages/     un fichier par écran des maquettes
+  shell.ts   barre à cinq onglets
 ```

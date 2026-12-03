@@ -1,63 +1,136 @@
 {
-  "account": {
-    "allPaid": "Vous êtes à jour",
-    "allPaidHint": "Aucun montant à régler pour le moment.",
-    "balance": "Mon solde",
-    "beneficiary": "Bénéficiaire",
-    "dueOn": "Échéance le {{date}}",
-    "gaugeA11y": "{{paid}} payés sur {{called}} appelés en {{year}}",
-    "history": "Mes appels de fonds",
-    "howToPay": "Comment payer",
-    "lateSince": "En retard depuis le {{date}}",
-    "line": {
-      "dueOn": "À payer avant le {{date}}",
-      "late": "En retard depuis le {{date}}",
-      "paid": "Payé",
-      "partial": "Reste {{due}}"
+  "agenda": {
+    "allDay": "Toute la journée",
+    "next": "Semaine suivante",
+    "none": "Aucun événement prévu pour le moment.",
+    "off": "Votre syndic n’utilise pas encore l’agenda.",
+    "prev": "Semaine précédente",
+    "subtitle": "Les dates de votre immeuble",
+    "thisWeek": "Cette semaine",
+    "upcoming": "Prochains événements",
+    "week": "Semaine"
+  },
+  "building": {
+    "announcement": "Annonce",
+    "elevators": "ascenseurs",
+    "floors": "étages",
+    "invoice": "Facture",
+    "invoiceError": "La facture n’a pas pu être ouverte",
+    "lots": "lots",
+    "noCall": "Aucun appel de fonds cette année",
+    "noSpend": "Aucune dépense publiée cette année.",
+    "ofCalled": "sur {{called}} appelés · reste {{rest}}",
+    "overCalled": "au-delà des {{called}} appelés, de {{rest}}",
+    "quarter": "+{{amount}} ce trimestre",
+    "recent": "Dépenses récentes",
+    "reserve": "Fonds de réserve",
+    "reserveLong": "Fonds de réserve travaux (appelé)",
+    "rubric": {
+      "autres": "Autres",
+      "autres-depenses": "Autres dépenses",
+      "frais-bancaires": "Frais bancaires",
+      "travaux-ag": "Travaux votés en AG"
     },
-    "noCalls": "Aucun appel de fonds pour le moment.",
-    "paidIn": "Payé en {{year}}",
-    "period": "Charges de {{month}}",
-    "periods": "{{n}} appels de fonds à régler",
-    "refCopied": "Référence copiée",
-    "refHint": "Indiquez la référence dans le motif du virement : votre paiement sera reconnu automatiquement.",
-    "reference": "Référence",
-    "rib": "RIB",
-    "ribCopied": "RIB copié",
-    "status": {
-      "due": "À payer",
-      "late": "En retard",
-      "ok": "À jour"
-    }
+    "spentShort": "Budget {{year}} utilisé",
+    "spentTitle": "Budget {{year}} · dépensé",
+    "subtitle": "Tout ce qui concerne votre résidence",
+    "tab": {
+      "documents": "Documents",
+      "finances": "Finances",
+      "news": "Annonces",
+      "overview": "Aperçu"
+    },
+    "whereMoney": "Où va l’argent"
   },
   "common": {
     "back": "Retour",
+    "copy": "Copier",
     "copyFailed": "Copie impossible : notez-le à la main",
+    "less": "Voir moins",
     "loadError": "Impossible de charger. Vérifiez votre connexion.",
-    "optional": "facultatif",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "seeAll": "Tout voir",
+    "seeAllN": "Tout voir ({{n}})",
+    "yourSyndic": "Votre syndic"
   },
-  "expenses": {
-    "count": "{{n}} dépenses",
-    "intro": "Chaque dépense payée par le syndic, avec sa facture quand elle est disponible.",
-    "invoice": "Facture",
-    "invoiceError": "La facture n'a pas pu être ouverte",
-    "last12": "12 derniers mois",
-    "none": "Aucune dépense publiée sur les 12 derniers mois.",
-    "title": "Dépenses de l'immeuble"
+  "contacts": {
+    "call": "Appeler {{name}}",
+    "emergency": "Urgences",
+    "mail": "Écrire à {{name}}",
+    "none": "{{syndic}} n’a pas encore publié de contacts pour la résidence.",
+    "residence": "Votre résidence",
+    "services": "Dépannage et services",
+    "sos": {
+      "gendarmerie": "Gendarmerie",
+      "police": "Police",
+      "protection-civile": "Pompiers",
+      "samu": "SAMU"
+    },
+    "tap": "Touchez pour appeler",
+    "title": "Contacts"
+  },
+  "docs": {
+    "all": "Tous",
+    "cat": {
+      "assemblee": "Assemblées",
+      "assurance": "Assurance",
+      "autre": "Autre",
+      "comptes": "Comptes",
+      "contrats": "Contrats",
+      "reglement": "Règlement",
+      "travaux": "Travaux"
+    },
+    "download": "Télécharger",
+    "error": "Le document n’a pas pu être ouvert",
+    "kb": "Ko",
+    "mb": "Mo",
+    "none": "Aucun document pour le moment.",
+    "off": "Votre syndic ne partage pas encore de documents dans l’application.",
+    "search": "Rechercher un document"
+  },
+  "home": {
+    "charges": "Mes charges",
+    "dueBy": "À régler avant le {{date}}",
+    "hello": "Bonjour {{name}} 👋",
+    "history": "Historique",
+    "lateSince": "En retard depuis le {{date}}",
+    "next": "Prochaine échéance",
+    "noDebt": "Aucun impayé · Merci {{name}}",
+    "noReport": "Un souci dans l’immeuble ?",
+    "noReportHint": "Signalez-le au syndic en trois gestes",
+    "nothingDue": "Rien à régler",
+    "paidIn": "Payé en {{year}}",
+    "pay": "Payer",
+    "reports": "Mes signalements",
+    "ringA11y": "{{paid}} payés sur {{called}} appelés en {{year}}",
+    "short": {
+      "agenda": "Agenda",
+      "contacts": "Contacts",
+      "documents": "Documents",
+      "report": "Signaler"
+    },
+    "upcoming": "À venir"
   },
   "lot": {
-    "appartement": "Appartement {{n}}",
-    "cave": "Cave {{n}}",
-    "commerce": "Commerce {{n}}",
-    "parking": "Parking {{n}}"
+    "short": {
+      "appartement": "Apt {{n}}",
+      "cave": "Cave {{n}}",
+      "commerce": "Commerce {{n}}",
+      "parking": "Parking {{n}}"
+    },
+    "type": {
+      "appartement": "Appartement",
+      "cave": "Cave",
+      "commerce": "Commerce",
+      "parking": "Parking"
+    }
   },
   "news": {
     "cat": {
       "assemblee": "Assemblée",
       "charges": "Charges",
       "eau-electricite": "Eau et électricité",
-      "evenement": "Événement",
+      "evenement": "Vie de l’immeuble",
       "information": "Information",
       "securite": "Sécurité",
       "travaux": "Travaux"
@@ -65,33 +138,73 @@
     "machine": "Traduit automatiquement",
     "new": "Nouveau",
     "none": "Aucune annonce pour le moment.",
-    "title": "Annonces",
-    "unread": "{{n}} non lue(s)"
+    "title": "Annonces"
   },
-  "numbers": {
-    "call": "Appeler {{name}}",
-    "cat": {
-      "ascenseur": "Dépannage ascenseur",
-      "autre": "Contact",
-      "conseil": "Conseil syndical",
-      "electricite": "Électricien",
-      "gardien": "Gardien",
-      "nettoyage": "Nettoyage",
-      "plomberie": "Plombier",
-      "securite": "Sécurité",
-      "syndic": "Syndic"
+  "paid": {
+    "amount": "Montant",
+    "delay": "Délai habituel",
+    "delayValue": "1 à 2 jours ouvrés",
+    "home": "Revenir à l’accueil",
+    "pending": "En attente de réception",
+    "status": "Statut",
+    "text": "Merci {{name}}. Dès que la banque reçoit votre virement, il est reconnu automatiquement et apparaît dans Paiements.",
+    "title": "Virement déclaré"
+  },
+  "pay": {
+    "amount": "Montant à régler",
+    "backPayments": "Retour aux paiements",
+    "before": "Avant le {{date}}",
+    "beneficiary": "Bénéficiaire",
+    "card": "Carte bancaire",
+    "cardHint": "Paiement immédiat",
+    "copied": "Bénéficiaire copié",
+    "details": "Coordonnées du virement",
+    "done": "J’ai effectué le virement",
+    "doneHint": "Votre syndic le confirme dès réception sur son relevé",
+    "error": "La déclaration n’a pas abouti. Réessayez dans un instant.",
+    "method": "Moyen de paiement",
+    "refHint": "La référence permet de reconnaître votre paiement automatiquement, sans intervention du syndic.",
+    "reference": "Référence · à indiquer dans le motif",
+    "referenceShort": "Référence",
+    "rib": "RIB",
+    "ribCopied": "RIB copié",
+    "sending": "Envoi…",
+    "soon": "Bientôt",
+    "title": "Payer mes charges",
+    "transfer": "Virement bancaire",
+    "transferHint": "Sans frais · reçu sous 1 à 2 jours"
+  },
+  "payments": {
+    "balance": "Mon solde",
+    "before": "avant le {{date}}",
+    "calls": "{{n}} appels de fonds à régler",
+    "chargesOf": "Charges de {{month}}",
+    "declared": "Virement déclaré le {{date}} · en attente de réception",
+    "history": "Historique",
+    "inDays": "Dans {{n}} jours",
+    "line": {
+      "dueOn": "À payer avant le {{date}}",
+      "late": "En retard depuis le {{date}}",
+      "paid": "Payé",
+      "partial": "Reste {{due}}"
     },
-    "emergency": "Urgences",
-    "mail": "Écrire à {{name}}",
-    "none": "{{syndic}} n'a pas encore publié de contacts pour la résidence.",
-    "residence": "Votre résidence",
-    "title": "Numéros utiles"
+    "next": "Prochaine échéance",
+    "noCalls": "Aucun appel de fonds pour le moment.",
+    "nothing": "Vous êtes à jour : rien à régler pour le moment.",
+    "paidIn": "Payé en {{year}}",
+    "payAmount": "Payer {{amount}}",
+    "received": "Réglé",
+    "refCopied": "Référence copiée",
+    "reference": "Référence de virement",
+    "settled": "{{n}} appels réglés",
+    "today": "Aujourd’hui",
+    "unpaid": "Impayés"
   },
   "profile": {
+    "contactSyndic": "Contacter le syndic",
     "council": "Conseil syndical",
     "f": {
       "cellar": "Cave",
-      "floor": "Étage",
       "garden": "Jardin",
       "parking": "Parking",
       "rooms": "Pièces",
@@ -99,77 +212,88 @@
       "surface": "Surface",
       "terrace": "Terrasse"
     },
+    "floorN": "{{n}}e étage",
     "language": "Langue",
     "lotHint": "Une information inexacte ? {{syndic}} la corrige depuis son espace.",
     "myLot": "Mon lot",
+    "owner": "Copropriétaire",
+    "prefs": "Préférences",
     "signOut": "Se déconnecter",
-    "title": "Mon profil"
+    "subtitle": "Vos informations et préférences"
   },
   "report": {
     "another": "Signaler autre chose",
     "cat": {
       "ascenseur": "Ascenseur",
       "autre": "Autre",
-      "electricite": "Électricité, éclairage",
+      "electricite": "Électricité",
       "espaces-verts": "Espaces verts",
       "nettoyage": "Propreté",
       "nuisances": "Bruit, nuisances",
-      "parties-communes": "Hall, portes, escaliers",
+      "parties-communes": "Parties communes",
       "piscine": "Piscine",
-      "plomberie": "Fuite, plomberie",
+      "plomberie": "Fuite d’eau",
       "securite": "Sécurité"
     },
     "common": "Parties communes",
-    "describe": "Où et quoi ?",
-    "details": "Détails",
-    "detailsPh": "Depuis quand, où exactement…",
+    "describe": "Décrivez le problème",
+    "describePh": "Ex. : fuite d’eau au parking -1, depuis ce matin",
+    "details": "Où et quoi ?",
+    "detailsHint": "Décrivez le problème en quelques mots",
     "home": "Mon logement",
     "mine": "Mes signalements",
-    "noneYet": "Vous n'avez encore rien signalé.",
-    "offCta": "Voir les numéros",
-    "offText": "{{syndic}} reçoit les signalements par téléphone. Les numéros sont dans l'onglet Numéros.",
+    "noneYet": "Vous n’avez encore rien signalé.",
+    "offCta": "Voir les contacts",
+    "offText": "{{syndic}} reçoit les signalements par téléphone. Ses numéros sont dans Contacts.",
     "offTitle": "Appelez votre syndic",
+    "pick": "Choisissez une catégorie",
     "send": "Envoyer au syndic",
-    "sendError": "L'envoi n'a pas abouti. Réessayez dans un instant.",
+    "sendError": "L’envoi n’a pas abouti. Réessayez dans un instant.",
     "sending": "Envoi…",
     "sentText": "Votre syndic a reçu le signalement {{number}}. Suivez son traitement ci-dessous.",
     "sentTitle": "Signalement envoyé",
     "status": {
-      "acknowledged": "Pris en charge",
+      "acknowledged": "En cours",
       "cancelled": "Annulé",
       "closed": "Clôturé",
       "new": "Envoyé",
       "resolved": "Résolu",
       "scheduled": "Intervention prévue"
     },
+    "step1": "Catégorie",
+    "step2": "Détails",
+    "step3": "Confirmation",
+    "summaryEmpty": "Choisissez une catégorie et décrivez le problème",
     "title": "Signaler un souci",
-    "titleLabel": "En quelques mots",
-    "titlePh": "Ex. : fuite d'eau au 2e étage",
-    "urgent": "Une urgence ?",
-    "urgentLink": "Numéros utiles",
-    "what": "Quel est le souci ?",
-    "yourSyndic": "Votre syndic"
+    "what": "De quoi s’agit-il ?"
   },
   "shell": {
-    "hello": "Bonjour {{name}}",
-    "nav": "Navigation",
-    "profile": "Mon profil"
+    "nav": "Navigation"
+  },
+  "status": {
+    "due": "À payer",
+    "late": "En retard",
+    "ok": "À jour"
   },
   "tabs": {
-    "account": "Mon compte",
-    "expenses": "Dépenses",
-    "news": "Annonces",
-    "numbers": "Numéros",
-    "report": "Signaler"
+    "agenda": "Agenda",
+    "building": "Mon immeuble",
+    "buildingTab": "Immeuble",
+    "home": "Accueil",
+    "payments": "Paiements",
+    "profile": "Profil"
   },
   "welcome": {
-    "demo": "Découvrir la démo",
-    "demoNote": "Démonstration : Abdel Idrissi, appartement 16, Résidence Signature 3.",
+    "demoLot": "Appartement 16 · 2e étage · Marrakech",
+    "demoNote": "Démonstration : compte d’Abdel Idrissi, Résidence Signature 3.",
     "invite": "Votre syndic vous envoie une invitation par WhatsApp ou e-mail pour activer votre accès.",
-    "perk1": "Votre solde et vos paiements, à jour",
-    "perk2": "Les dépenses de l'immeuble, factures à l'appui",
-    "perk3": "Un souci ? Signalé en trois gestes",
-    "subtitle": "Ce que vous devez, ce que paie l'immeuble, et votre syndic à portée de main.",
-    "title": "Votre immeuble, dans votre poche"
+    "lead": "Votre syndic vous invite à rejoindre l’espace de votre résidence.",
+    "leadDemo": "Atlas Gestion, votre syndic, vous invite à rejoindre l’espace de la Résidence Signature 3.",
+    "perk1": "Payez vos charges et suivez vos paiements",
+    "perk2": "Signalez un souci et suivez l’intervention",
+    "perk3": "Soyez prévenu des travaux et des assemblées",
+    "start": "Commencer",
+    "title": "Bienvenue dans votre résidence",
+    "yourLot": "Votre lot"
   }
 }

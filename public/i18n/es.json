@@ -1,63 +1,136 @@
 {
-  "account": {
-    "allPaid": "Está al día",
-    "allPaidHint": "Nada que pagar por ahora.",
-    "balance": "Mi saldo",
-    "beneficiary": "Beneficiario",
-    "dueOn": "Vence el {{date}}",
-    "gaugeA11y": "{{paid}} pagados de {{called}} en {{year}}",
-    "history": "Mis cuotas",
-    "howToPay": "Cómo pagar",
-    "lateSince": "Atrasado desde el {{date}}",
-    "line": {
-      "dueOn": "A pagar antes del {{date}}",
-      "late": "Atrasado desde el {{date}}",
-      "paid": "Pagado",
-      "partial": "Quedan {{due}}"
+  "agenda": {
+    "allDay": "Todo el día",
+    "next": "Semana siguiente",
+    "none": "Ningún evento previsto por ahora.",
+    "off": "Su administrador aún no usa la agenda.",
+    "prev": "Semana anterior",
+    "subtitle": "Las fechas de su edificio",
+    "thisWeek": "Esta semana",
+    "upcoming": "Próximos eventos",
+    "week": "Semana"
+  },
+  "building": {
+    "announcement": "Aviso",
+    "elevators": "ascensores",
+    "floors": "plantas",
+    "invoice": "Factura",
+    "invoiceError": "No se pudo abrir la factura",
+    "lots": "lotes",
+    "noCall": "Sin cuotas este año",
+    "noSpend": "Sin gastos publicados este año.",
+    "ofCalled": "de {{called}} solicitados · quedan {{rest}}",
+    "overCalled": "{{rest}} por encima de los {{called}} solicitados",
+    "quarter": "+{{amount}} este trimestre",
+    "recent": "Gastos recientes",
+    "reserve": "Fondo de reserva",
+    "reserveLong": "Fondo de reserva para obras (solicitado)",
+    "rubric": {
+      "autres": "Otros",
+      "autres-depenses": "Otros gastos",
+      "frais-bancaires": "Comisiones bancarias",
+      "travaux-ag": "Obras aprobadas en junta"
     },
-    "noCalls": "Todavía no hay cuotas.",
-    "paidIn": "Pagado en {{year}}",
-    "period": "Gastos de {{month}}",
-    "periods": "{{n}} cuotas pendientes",
-    "refCopied": "Referencia copiada",
-    "refHint": "Indique la referencia en el concepto de la transferencia: su pago se reconocerá automáticamente.",
-    "reference": "Referencia",
-    "rib": "Cuenta (RIB)",
-    "ribCopied": "Cuenta copiada",
-    "status": {
-      "due": "Por pagar",
-      "late": "Atrasado",
-      "ok": "Al día"
-    }
+    "spentShort": "Presupuesto {{year}} usado",
+    "spentTitle": "Presupuesto {{year}} · gastado",
+    "subtitle": "Todo sobre su residencia",
+    "tab": {
+      "documents": "Documentos",
+      "finances": "Finanzas",
+      "news": "Avisos",
+      "overview": "Resumen"
+    },
+    "whereMoney": "A dónde va el dinero"
   },
   "common": {
     "back": "Volver",
+    "copy": "Copiar",
     "copyFailed": "No se pudo copiar: anótelo",
+    "less": "Ver menos",
     "loadError": "No se pudo cargar. Compruebe su conexión.",
-    "optional": "opcional",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "seeAll": "Ver todo",
+    "seeAllN": "Ver todo ({{n}})",
+    "yourSyndic": "Su administrador"
   },
-  "expenses": {
-    "count": "{{n}} gastos",
-    "intro": "Cada gasto pagado por el administrador, con su factura cuando está disponible.",
-    "invoice": "Factura",
-    "invoiceError": "No se pudo abrir la factura",
-    "last12": "Últimos 12 meses",
-    "none": "No hay gastos publicados en los últimos 12 meses.",
-    "title": "Gastos del edificio"
+  "contacts": {
+    "call": "Llamar a {{name}}",
+    "emergency": "Urgencias",
+    "mail": "Escribir a {{name}}",
+    "none": "{{syndic}} aún no ha publicado contactos de la residencia.",
+    "residence": "Su residencia",
+    "services": "Averías y servicios",
+    "sos": {
+      "gendarmerie": "Gendarmería",
+      "police": "Policía",
+      "protection-civile": "Bomberos",
+      "samu": "Ambulancia"
+    },
+    "tap": "Toque para llamar",
+    "title": "Contactos"
+  },
+  "docs": {
+    "all": "Todos",
+    "cat": {
+      "assemblee": "Juntas",
+      "assurance": "Seguro",
+      "autre": "Otro",
+      "comptes": "Cuentas",
+      "contrats": "Contratos",
+      "reglement": "Reglamento",
+      "travaux": "Obras"
+    },
+    "download": "Descargar",
+    "error": "No se pudo abrir el documento",
+    "kb": "KB",
+    "mb": "MB",
+    "none": "Todavía no hay documentos.",
+    "off": "Su administrador aún no comparte documentos en la aplicación.",
+    "search": "Buscar un documento"
+  },
+  "home": {
+    "charges": "Mis cuotas",
+    "dueBy": "A pagar antes del {{date}}",
+    "hello": "Hola {{name}} 👋",
+    "history": "Historial",
+    "lateSince": "Atrasado desde el {{date}}",
+    "next": "Próximo vencimiento",
+    "noDebt": "Nada pendiente · Gracias {{name}}",
+    "noReport": "¿Un problema en el edificio?",
+    "noReportHint": "Avise al administrador en tres toques",
+    "nothingDue": "Nada que pagar",
+    "paidIn": "Pagado en {{year}}",
+    "pay": "Pagar",
+    "reports": "Mis avisos",
+    "ringA11y": "{{paid}} pagados de {{called}} en {{year}}",
+    "short": {
+      "agenda": "Agenda",
+      "contacts": "Contactos",
+      "documents": "Documentos",
+      "report": "Avisar"
+    },
+    "upcoming": "Próximamente"
   },
   "lot": {
-    "appartement": "Piso {{n}}",
-    "cave": "Trastero {{n}}",
-    "commerce": "Local {{n}}",
-    "parking": "Plaza {{n}}"
+    "short": {
+      "appartement": "Piso {{n}}",
+      "cave": "Trastero {{n}}",
+      "commerce": "Local {{n}}",
+      "parking": "Plaza {{n}}"
+    },
+    "type": {
+      "appartement": "Piso",
+      "cave": "Trastero",
+      "commerce": "Local",
+      "parking": "Plaza"
+    }
   },
   "news": {
     "cat": {
       "assemblee": "Junta",
       "charges": "Cuotas",
       "eau-electricite": "Agua y luz",
-      "evenement": "Evento",
+      "evenement": "Vida del edificio",
       "information": "Información",
       "securite": "Seguridad",
       "travaux": "Obras"
@@ -65,70 +138,115 @@
     "machine": "Traducción automática",
     "new": "Nuevo",
     "none": "Todavía no hay avisos.",
-    "title": "Avisos",
-    "unread": "{{n}} sin leer"
+    "title": "Avisos"
   },
-  "numbers": {
-    "call": "Llamar a {{name}}",
-    "cat": {
-      "ascenseur": "Averías ascensor",
-      "autre": "Contacto",
-      "conseil": "Consejo",
-      "electricite": "Electricista",
-      "gardien": "Conserje",
-      "nettoyage": "Limpieza",
-      "plomberie": "Fontanero",
-      "securite": "Seguridad",
-      "syndic": "Administrador"
+  "paid": {
+    "amount": "Importe",
+    "delay": "Plazo habitual",
+    "delayValue": "1 a 2 días hábiles",
+    "home": "Volver al inicio",
+    "pending": "Pendiente de recepción",
+    "status": "Estado",
+    "text": "Gracias {{name}}. En cuanto el banco reciba su transferencia, se reconocerá automáticamente y aparecerá en Pagos.",
+    "title": "Transferencia declarada"
+  },
+  "pay": {
+    "amount": "Importe a pagar",
+    "backPayments": "Volver a pagos",
+    "before": "Antes del {{date}}",
+    "beneficiary": "Beneficiario",
+    "card": "Tarjeta bancaria",
+    "cardHint": "Pago inmediato",
+    "copied": "Beneficiario copiado",
+    "details": "Datos de la transferencia",
+    "done": "He hecho la transferencia",
+    "doneHint": "Su administrador lo confirma en cuanto llega al extracto",
+    "error": "No se pudo declarar. Inténtelo de nuevo en un momento.",
+    "method": "Medio de pago",
+    "refHint": "La referencia permite reconocer su pago automáticamente, sin intervención del administrador.",
+    "reference": "Referencia · indicar en el concepto",
+    "referenceShort": "Referencia",
+    "rib": "Cuenta (RIB)",
+    "ribCopied": "Cuenta copiada",
+    "sending": "Enviando…",
+    "soon": "Pronto",
+    "title": "Pagar mis cuotas",
+    "transfer": "Transferencia bancaria",
+    "transferHint": "Sin comisiones · recibido en 1 a 2 días"
+  },
+  "payments": {
+    "balance": "Mi saldo",
+    "before": "antes del {{date}}",
+    "calls": "{{n}} cuotas pendientes",
+    "chargesOf": "Cuotas de {{month}}",
+    "declared": "Transferencia declarada el {{date}} · pendiente de recepción",
+    "history": "Historial",
+    "inDays": "En {{n}} días",
+    "line": {
+      "dueOn": "A pagar antes del {{date}}",
+      "late": "Atrasado desde el {{date}}",
+      "paid": "Pagado",
+      "partial": "Quedan {{due}}"
     },
-    "emergency": "Urgencias",
-    "mail": "Escribir a {{name}}",
-    "none": "{{syndic}} aún no ha publicado contactos de la residencia.",
-    "residence": "Su residencia",
-    "title": "Teléfonos útiles"
+    "next": "Próximo vencimiento",
+    "noCalls": "Todavía no hay cuotas.",
+    "nothing": "Está al día: nada que pagar por ahora.",
+    "paidIn": "Pagado en {{year}}",
+    "payAmount": "Pagar {{amount}}",
+    "received": "Pagado",
+    "refCopied": "Referencia copiada",
+    "reference": "Referencia de la transferencia",
+    "settled": "{{n}} cuotas pagadas",
+    "today": "Hoy",
+    "unpaid": "Impagados"
   },
   "profile": {
+    "contactSyndic": "Contactar al administrador",
     "council": "Consejo",
     "f": {
       "cellar": "Trastero",
-      "floor": "Planta",
       "garden": "Jardín",
       "parking": "Plaza de garaje",
       "rooms": "Habitaciones",
-      "shares": "Cuota de participación",
+      "shares": "Cuota",
       "surface": "Superficie",
       "terrace": "Terraza"
     },
+    "floorN": "planta {{n}}",
     "language": "Idioma",
     "lotHint": "¿Algún dato incorrecto? {{syndic}} puede corregirlo.",
     "myLot": "Mi lote",
+    "owner": "Copropietario",
+    "prefs": "Preferencias",
     "signOut": "Cerrar sesión",
-    "title": "Mi perfil"
+    "subtitle": "Sus datos y preferencias"
   },
   "report": {
     "another": "Avisar de otra cosa",
     "cat": {
       "ascenseur": "Ascensor",
       "autre": "Otro",
-      "electricite": "Electricidad, luz",
+      "electricite": "Electricidad",
       "espaces-verts": "Zonas verdes",
       "nettoyage": "Limpieza",
       "nuisances": "Ruido, molestias",
-      "parties-communes": "Portal, puertas, escaleras",
+      "parties-communes": "Zonas comunes",
       "piscine": "Piscina",
-      "plomberie": "Fuga, fontanería",
+      "plomberie": "Fuga de agua",
       "securite": "Seguridad"
     },
     "common": "Zonas comunes",
-    "describe": "¿Dónde y qué?",
-    "details": "Detalles",
-    "detailsPh": "Desde cuándo, dónde exactamente…",
+    "describe": "Describa el problema",
+    "describePh": "Ej.: fuga de agua en el garaje -1 desde esta mañana",
+    "details": "¿Dónde y qué?",
+    "detailsHint": "Describa el problema en pocas palabras",
     "home": "Mi vivienda",
     "mine": "Mis avisos",
     "noneYet": "Todavía no ha avisado de nada.",
-    "offCta": "Ver los teléfonos",
-    "offText": "{{syndic}} recibe los avisos por teléfono. Los números están en la pestaña Teléfonos.",
+    "offCta": "Ver contactos",
+    "offText": "{{syndic}} recibe los avisos por teléfono. Los números están en Contactos.",
     "offTitle": "Llame a su administrador",
+    "pick": "Elija una categoría",
     "send": "Enviar al administrador",
     "sendError": "No se pudo enviar. Inténtelo de nuevo en un momento.",
     "sending": "Enviando…",
@@ -142,34 +260,40 @@
       "resolved": "Resuelto",
       "scheduled": "Intervención prevista"
     },
+    "step1": "Categoría",
+    "step2": "Detalles",
+    "step3": "Confirmación",
+    "summaryEmpty": "Elija una categoría y describa el problema",
     "title": "Avisar de un problema",
-    "titleLabel": "En pocas palabras",
-    "titlePh": "Ej.: fuga de agua en la 2.ª planta",
-    "urgent": "¿Una urgencia?",
-    "urgentLink": "Teléfonos útiles",
-    "what": "¿Cuál es el problema?",
-    "yourSyndic": "Su administrador"
+    "what": "¿De qué se trata?"
   },
   "shell": {
-    "hello": "Hola {{name}}",
-    "nav": "Navegación",
-    "profile": "Mi perfil"
+    "nav": "Navegación"
+  },
+  "status": {
+    "due": "Por pagar",
+    "late": "Atrasado",
+    "ok": "Al día"
   },
   "tabs": {
-    "account": "Mi cuenta",
-    "expenses": "Gastos",
-    "news": "Avisos",
-    "numbers": "Teléfonos",
-    "report": "Avisar"
+    "agenda": "Agenda",
+    "building": "Mi edificio",
+    "buildingTab": "Edificio",
+    "home": "Inicio",
+    "payments": "Pagos",
+    "profile": "Perfil"
   },
   "welcome": {
-    "demo": "Ver la demo",
-    "demoNote": "Demo: Abdel Idrissi, piso 16, Résidence Signature 3.",
+    "demoLot": "Piso 16 · 2.ª planta · Marrakech",
+    "demoNote": "Demo: cuenta de Abdel Idrissi, Résidence Signature 3.",
     "invite": "Su administrador le envía una invitación por WhatsApp o correo para activar su acceso.",
-    "perk1": "Su saldo y sus pagos, al día",
-    "perk2": "Los gastos del edificio, con sus facturas",
-    "perk3": "¿Un problema? Avisado en tres toques",
-    "subtitle": "Lo que debe, lo que gasta el edificio y su administrador a mano.",
-    "title": "Su edificio, en el bolsillo"
+    "lead": "Su administrador le invita a unirse al espacio de su residencia.",
+    "leadDemo": "Atlas Gestion, su administrador, le invita a unirse al espacio de la Résidence Signature 3.",
+    "perk1": "Pague sus cuotas y siga sus pagos",
+    "perk2": "Avise de un problema y siga la intervención",
+    "perk3": "Entérese de las obras y las juntas",
+    "start": "Empezar",
+    "title": "Bienvenido a su residencia",
+    "yourLot": "Su lote"
   }
 }

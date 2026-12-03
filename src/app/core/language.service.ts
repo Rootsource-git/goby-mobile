@@ -19,7 +19,7 @@ export class LanguageService {
   private readonly doc = inject(DOCUMENT);
   readonly current = signal<Lang>('fr');
 
-  init(): Promise<unknown> {
+  init(): Promise<void> {
     let saved: Lang | null = null;
     try {
       saved = localStorage.getItem(KEY) as Lang | null;
@@ -31,16 +31,17 @@ export class LanguageService {
     return this.use(pick ?? 'fr');
   }
 
-  use(lang: Lang): Promise<unknown> {
-    this.current.set(lang);
-    this.doc.documentElement.lang = lang;
-    this.doc.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  /** Change de langue une fois les textes chargés : les écrans qui lisent `current()` se recalculent dans la bonne langue. */
+  async use(lang: Lang): Promise<void> {
     try {
       localStorage.setItem(KEY, lang);
     } catch {
       /* rien */
     }
-    return new Promise((resolve) => this.translate.use(lang).subscribe({ complete: () => resolve(undefined), error: () => resolve(undefined) }));
+    await new Promise((resolve) => this.translate.use(lang).subscribe({ complete: () => resolve(undefined), error: () => resolve(undefined) }));
+    this.doc.documentElement.lang = lang;
+    this.doc.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    this.current.set(lang);
   }
 
   /** Locale Intl des dates et nombres (le Maroc pour le français et l'arabe, chiffres latins). */
