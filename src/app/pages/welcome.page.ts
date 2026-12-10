@@ -36,6 +36,7 @@ import { LANGS, LanguageService } from '../core/language.service';
           <button class="btn white block" type="button" (click)="start()">{{ 'welcome.start' | translate }}</button>
           <p class="foot">{{ 'welcome.demoNote' | translate }}</p>
         } @else {
+          <button class="btn white block" type="button" (click)="signIn()">{{ 'welcome.signIn' | translate }}</button>
           <p class="foot strong"><svg lucideIcon="mail" [size]="18"></svg>{{ 'welcome.invite' | translate }}</p>
         }
       </div>
@@ -67,6 +68,10 @@ export class WelcomePage {
   protected readonly lang = inject(LanguageService);
   private readonly router = inject(Router);
   protected readonly langs = LANGS;
+
+  protected signIn(): void {
+    void this.router.navigateByUrl('/connexion');
+  }
 
   protected start(): void {
     this.auth.signInDemo();

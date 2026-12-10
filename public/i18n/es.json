@@ -111,6 +111,30 @@
     },
     "upcoming": "Próximamente"
   },
+  "login": {
+    "code": "Código de 6 cifras",
+    "email": "Correo electrónico",
+    "errors": {
+      "code": "Código incorrecto o caducado. Vuelve a intentarlo con el nuevo código.",
+      "credentials": "Correo electrónico o contraseña incorrectos.",
+      "network": "Sin conexión a internet. Comprueba tu red.",
+      "password": "Esta contraseña no cumple las reglas exigidas.",
+      "tooMany": "Demasiados intentos. Espera unos minutos antes de volver a intentarlo."
+    },
+    "intro": "Introduce el correo electrónico y la contraseña provisional de la invitación de tu administrador.",
+    "mfaNotice": "Para proteger tus datos, el acceso pide un código de tu aplicación de autenticación.",
+    "newPassword": "Nueva contraseña",
+    "newPasswordText": "Primer acceso: elige tu propia contraseña (al menos 12 caracteres, con mayúscula, minúscula, número y símbolo).",
+    "openAuthenticator": "Abrir la aplicación de autenticación",
+    "password": "Contraseña",
+    "save": "Guardar",
+    "secretText": "O introduce esta clave en la aplicación:",
+    "submit": "Iniciar sesión",
+    "title": "Iniciar sesión",
+    "totpSetupText": "Protege tu cuenta: añade Goby a tu aplicación de autenticación (Google Authenticator, Microsoft Authenticator…) e introduce el código de 6 cifras que muestra.",
+    "totpText": "Introduce el código de 6 cifras que muestra tu aplicación de autenticación.",
+    "verify": "Validar"
+  },
   "lot": {
     "short": {
       "appartement": "Piso {{n}}",
@@ -292,6 +316,7 @@
     "perk1": "Pague sus cuotas y siga sus pagos",
     "perk2": "Avise de un problema y siga la intervención",
     "perk3": "Entérese de las obras y las juntas",
+    "signIn": "He recibido mi invitación: iniciar sesión",
     "start": "Empezar",
     "title": "Bienvenido a su residencia",
     "yourLot": "Su lote"

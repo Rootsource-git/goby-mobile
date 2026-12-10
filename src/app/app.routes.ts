@@ -9,6 +9,7 @@ const building = () => import('./pages/building.page').then((m) => m.BuildingPag
 /** Les cinq onglets des maquettes, puis les écrans plein écran (retour en haut à gauche, sans barre d'onglets). */
 export const routes: Routes = [
   { path: 'bienvenue', canActivate: [signedOut], loadComponent: () => import('./pages/welcome.page').then((m) => m.WelcomePage) },
+  { path: 'connexion', canActivate: [signedOut], loadComponent: () => import('./pages/login.page').then((m) => m.LoginPage) },
   { path: 'signaler', canActivate: [signedIn], loadComponent: () => import('./pages/report.page').then((m) => m.ReportPage) },
   { path: 'contacts', canActivate: [signedIn], loadComponent: () => import('./pages/contacts.page').then((m) => m.ContactsPage) },
   { path: 'paiements/payer', canActivate: [signedIn], loadComponent: () => import('./pages/pay.page').then((m) => m.PayPage) },

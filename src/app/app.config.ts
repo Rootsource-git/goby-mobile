@@ -5,6 +5,7 @@ import { provideServiceWorker } from '@angular/service-worker';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
+import { AuthService } from './core/auth.service';
 import { ConfigService } from './core/config';
 import { provideGobyIcons } from './core/icons';
 import { LanguageService } from './core/language.service';
@@ -21,8 +22,10 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(async () => {
       const config = inject(ConfigService);
       const lang = inject(LanguageService);
+      const auth = inject(AuthService);
       await config.load();
-      await lang.init();
+      // Session Cognito encore valide : le copropriétaire arrive directement sur son accueil.
+      await Promise.all([lang.init(), auth.restore()]);
     }),
   ],
 };

@@ -111,6 +111,30 @@
     },
     "upcoming": "Coming up"
   },
+  "login": {
+    "code": "6-digit code",
+    "email": "Email address",
+    "errors": {
+      "code": "Incorrect or expired code. Try again with the new code.",
+      "credentials": "Incorrect email address or password.",
+      "network": "No internet connection. Check your network.",
+      "password": "This password does not meet the required rules.",
+      "tooMany": "Too many attempts. Wait a few minutes before trying again."
+    },
+    "intro": "Enter the email address and temporary password from your property manager’s invitation.",
+    "mfaNotice": "To protect your data, signing in asks for a code from your authenticator app.",
+    "newPassword": "New password",
+    "newPasswordText": "First sign-in: choose your own password (at least 12 characters, with upper and lower case, a digit and a symbol).",
+    "openAuthenticator": "Open the authenticator app",
+    "password": "Password",
+    "save": "Save",
+    "secretText": "Or enter this key in the app:",
+    "submit": "Sign in",
+    "title": "Sign in",
+    "totpSetupText": "Protect your account: add Goby to your authenticator app (Google Authenticator, Microsoft Authenticator…), then enter the 6-digit code it shows.",
+    "totpText": "Enter the 6-digit code shown in your authenticator app.",
+    "verify": "Confirm"
+  },
   "lot": {
     "short": {
       "appartement": "Apt {{n}}",
@@ -292,6 +316,7 @@
     "perk1": "Pay your charges and follow your payments",
     "perk2": "Report an issue and follow the repair",
     "perk3": "Be told about works and meetings",
+    "signIn": "I received my invitation: sign in",
     "start": "Get started",
     "title": "Welcome to your residence",
     "yourLot": "Your unit"

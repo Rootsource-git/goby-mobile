@@ -140,8 +140,8 @@ export class ProfilePage {
     this.langOpen.set(false);
   }
 
-  protected signOut(): void {
-    this.auth.signOut();
+  protected async signOut(): Promise<void> {
+    await this.auth.signOut();
     void this.router.navigateByUrl('/bienvenue');
   }
 }

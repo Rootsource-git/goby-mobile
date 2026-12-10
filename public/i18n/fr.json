@@ -111,6 +111,30 @@
     },
     "upcoming": "À venir"
   },
+  "login": {
+    "code": "Code à 6 chiffres",
+    "email": "Adresse e-mail",
+    "errors": {
+      "code": "Code incorrect ou expiré. Réessayez avec le nouveau code.",
+      "credentials": "Adresse e-mail ou mot de passe incorrect.",
+      "network": "Pas de connexion internet. Vérifiez votre réseau.",
+      "password": "Ce mot de passe ne respecte pas les règles demandées.",
+      "tooMany": "Trop d’essais. Patientez quelques minutes avant de réessayer."
+    },
+    "intro": "Saisissez l’adresse e-mail et le mot de passe provisoire reçus dans l’invitation de votre syndic.",
+    "mfaNotice": "Pour protéger vos données, la connexion demande un code de votre application d’authentification.",
+    "newPassword": "Nouveau mot de passe",
+    "newPasswordText": "Première connexion : choisissez votre mot de passe personnel (12 caractères au moins, avec majuscule, minuscule, chiffre et symbole).",
+    "openAuthenticator": "Ouvrir l’application d’authentification",
+    "password": "Mot de passe",
+    "save": "Enregistrer",
+    "secretText": "Ou saisissez cette clé dans l’application :",
+    "submit": "Se connecter",
+    "title": "Connexion",
+    "totpSetupText": "Protégez votre compte : ajoutez Goby à votre application d’authentification (Google Authenticator, Microsoft Authenticator…), puis saisissez le code à 6 chiffres qu’elle affiche.",
+    "totpText": "Saisissez le code à 6 chiffres affiché par votre application d’authentification.",
+    "verify": "Valider"
+  },
   "lot": {
     "short": {
       "appartement": "Apt {{n}}",
@@ -292,6 +316,7 @@
     "perk1": "Payez vos charges et suivez vos paiements",
     "perk2": "Signalez un souci et suivez l’intervention",
     "perk3": "Soyez prévenu des travaux et des assemblées",
+    "signIn": "J’ai reçu mon invitation : me connecter",
     "start": "Commencer",
     "title": "Bienvenue dans votre résidence",
     "yourLot": "Votre lot"

@@ -111,6 +111,30 @@
     },
     "upcoming": "Binnenkort"
   },
+  "login": {
+    "code": "6-cijferige code",
+    "email": "E-mailadres",
+    "errors": {
+      "code": "Onjuiste of verlopen code. Probeer opnieuw met de nieuwe code.",
+      "credentials": "Onjuist e-mailadres of wachtwoord.",
+      "network": "Geen internetverbinding. Controleer je netwerk.",
+      "password": "Dit wachtwoord voldoet niet aan de vereiste regels.",
+      "tooMany": "Te veel pogingen. Wacht enkele minuten en probeer opnieuw."
+    },
+    "intro": "Vul het e-mailadres en het tijdelijke wachtwoord uit de uitnodiging van je syndicus in.",
+    "mfaNotice": "Om je gegevens te beschermen, vraagt het inloggen een code uit je authenticator-app.",
+    "newPassword": "Nieuw wachtwoord",
+    "newPasswordText": "Eerste keer inloggen: kies je eigen wachtwoord (minstens 12 tekens, met hoofdletter, kleine letter, cijfer en symbool).",
+    "openAuthenticator": "Authenticator-app openen",
+    "password": "Wachtwoord",
+    "save": "Opslaan",
+    "secretText": "Of vul deze sleutel in de app in:",
+    "submit": "Inloggen",
+    "title": "Inloggen",
+    "totpSetupText": "Beveilig je account: voeg Goby toe aan je authenticator-app (Google Authenticator, Microsoft Authenticator…) en vul de 6-cijferige code in die ze toont.",
+    "totpText": "Vul de 6-cijferige code in die je authenticator-app toont.",
+    "verify": "Bevestigen"
+  },
   "lot": {
     "short": {
       "appartement": "App. {{n}}",
@@ -292,6 +316,7 @@
     "perk1": "Betaal uw kosten en volg uw betalingen",
     "perk2": "Meld een probleem en volg de herstelling",
     "perk3": "Blijf op de hoogte van werken en vergaderingen",
+    "signIn": "Ik heb mijn uitnodiging ontvangen: inloggen",
     "start": "Beginnen",
     "title": "Welkom in uw residentie",
     "yourLot": "Uw kavel"
