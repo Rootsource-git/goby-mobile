@@ -117,8 +117,11 @@
     "errors": {
       "code": "Código incorrecto o caducado. Vuelve a intentarlo con el nuevo código.",
       "credentials": "Correo electrónico o contraseña incorrectos.",
+      "generic": "No se ha podido iniciar sesión. Inténtalo de nuevo en un momento.",
       "network": "Sin conexión a internet. Comprueba tu red.",
       "password": "Esta contraseña no cumple las reglas exigidas.",
+      "session": "El inicio de sesión ha tardado demasiado. Vuelve a empezar.",
+      "tempExpired": "Tu contraseña provisional ha caducado (7 días). Pide una nueva invitación a tu administrador.",
       "tooMany": "Demasiados intentos. Espera unos minutos antes de volver a intentarlo."
     },
     "intro": "Introduce el correo electrónico y la contraseña provisional de la invitación de tu administrador.",

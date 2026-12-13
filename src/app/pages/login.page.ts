@@ -145,23 +145,27 @@ export class LoginPage {
     }
   }
 
-  /** Erreurs Cognito courantes en clair, dans la langue de l'application. */
+  /** Erreurs Cognito en clair, dans la langue de l'application (Cognito ne répond qu'en anglais). */
   private message(e: unknown): string {
     const name = (e as { name?: string } | null)?.name ?? '';
+    const text = ((e as { message?: string } | null)?.message ?? '').toLowerCase();
+    if (name === 'NotAuthorizedException' && text.includes('temporary password has expired')) return this.i18n.instant('login.errors.tempExpired');
+    if (name === 'NotAuthorizedException' && text.includes('session')) return this.i18n.instant('login.errors.session');
     const known: Record<string, string> = {
       NotAuthorizedException: 'login.errors.credentials',
       UserNotFoundException: 'login.errors.credentials',
       CodeMismatchException: 'login.errors.code',
+      ExpiredCodeException: 'login.errors.code',
       EnableSoftwareTokenMFAException: 'login.errors.code',
       InvalidPasswordException: 'login.errors.password',
       LimitExceededException: 'login.errors.tooMany',
       TooManyRequestsException: 'login.errors.tooMany',
+      TooManyFailedAttemptsException: 'login.errors.tooMany',
       NetworkError: 'login.errors.network',
       // Réponse illisible ou requête bloquée (réseau coupé, proxy, mode avion).
       SyntaxError: 'login.errors.network',
       TypeError: 'login.errors.network',
     };
-    if (known[name]) return this.i18n.instant(known[name]);
-    return e instanceof Error ? e.message : String(e);
+    return this.i18n.instant(known[name] ?? 'login.errors.generic');
   }
 }

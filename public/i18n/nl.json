@@ -117,8 +117,11 @@
     "errors": {
       "code": "Onjuiste of verlopen code. Probeer opnieuw met de nieuwe code.",
       "credentials": "Onjuist e-mailadres of wachtwoord.",
+      "generic": "Inloggen is mislukt. Probeer het zo meteen opnieuw.",
       "network": "Geen internetverbinding. Controleer je netwerk.",
       "password": "Dit wachtwoord voldoet niet aan de vereiste regels.",
+      "session": "Het inloggen duurde te lang. Begin opnieuw.",
+      "tempExpired": "Je tijdelijke wachtwoord is verlopen (7 dagen). Vraag je syndicus om een nieuwe uitnodiging.",
       "tooMany": "Te veel pogingen. Wacht enkele minuten en probeer opnieuw."
     },
     "intro": "Vul het e-mailadres en het tijdelijke wachtwoord uit de uitnodiging van je syndicus in.",

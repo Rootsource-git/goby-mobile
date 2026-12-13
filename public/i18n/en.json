@@ -117,8 +117,11 @@
     "errors": {
       "code": "Incorrect or expired code. Try again with the new code.",
       "credentials": "Incorrect email address or password.",
+      "generic": "Sign-in failed. Try again in a moment.",
       "network": "No internet connection. Check your network.",
       "password": "This password does not meet the required rules.",
+      "session": "Signing in took too long. Please start again.",
+      "tempExpired": "Your temporary password has expired (7 days). Ask your property manager for a new invitation.",
       "tooMany": "Too many attempts. Wait a few minutes before trying again."
     },
     "intro": "Enter the email address and temporary password from your property manager’s invitation.",

@@ -117,8 +117,11 @@
     "errors": {
       "code": "Code incorrect ou expiré. Réessayez avec le nouveau code.",
       "credentials": "Adresse e-mail ou mot de passe incorrect.",
+      "generic": "La connexion a échoué. Réessayez dans un instant.",
       "network": "Pas de connexion internet. Vérifiez votre réseau.",
       "password": "Ce mot de passe ne respecte pas les règles demandées.",
+      "session": "La connexion a pris trop de temps. Recommencez depuis le début.",
+      "tempExpired": "Votre mot de passe provisoire a expiré (7 jours). Demandez une nouvelle invitation à votre syndic.",
       "tooMany": "Trop d’essais. Patientez quelques minutes avant de réessayer."
     },
     "intro": "Saisissez l’adresse e-mail et le mot de passe provisoire reçus dans l’invitation de votre syndic.",
