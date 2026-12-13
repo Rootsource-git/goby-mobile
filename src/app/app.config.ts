@@ -10,13 +10,27 @@ import { ConfigService } from './core/config';
 import { provideGobyIcons } from './core/icons';
 import { LanguageService } from './core/language.service';
 
+/**
+ * Les traductions gardent le même nom d'une version à l'autre : on ajoute l'empreinte du build (celle de main-XXXX.js,
+ * lue dans index.html, jamais mis en cache) pour qu'un navigateur ne garde jamais d'anciens textes après une publication.
+ */
+function translationSuffix(): string {
+  try {
+    const src = document.querySelector<HTMLScriptElement>('script[src*="main-"]')?.src ?? '';
+    const build = /main-([A-Z0-9]+)\.js/i.exec(src)?.[1];
+    return build ? `.json?v=${build}` : '.json';
+  } catch {
+    return '.json';
+  }
+}
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(),
     provideGobyIcons(),
     provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
-    provideTranslateService({ loader: provideTranslateHttpLoader({ prefix: 'i18n/', suffix: '.json' }), fallbackLang: 'fr' }),
+    provideTranslateService({ loader: provideTranslateHttpLoader({ prefix: 'i18n/', suffix: translationSuffix() }), fallbackLang: 'fr' }),
     // Hors ligne : l'application et le dernier état du compte restent lisibles (PWA ; inactif dans les coques natives en dev).
     provideServiceWorker('ngsw-worker.js', { enabled: !isDevMode(), registrationStrategy: 'registerWhenStable:30000' }),
     provideAppInitializer(async () => {
