@@ -131,12 +131,15 @@
     "openAuthenticator": "Abrir la aplicación de autenticación",
     "password": "Contraseña",
     "save": "Guardar",
-    "secretText": "O introduce esta clave en la aplicación:",
+    "secretText": "En la aplicación, elige «Introducir una clave» y copia:",
     "submit": "Iniciar sesión",
     "title": "Iniciar sesión",
     "totpSetupText": "Protege tu cuenta: añade Goby a tu aplicación de autenticación (Google Authenticator, Microsoft Authenticator…) e introduce el código de 6 cifras que muestra.",
     "totpText": "Introduce el código de 6 cifras que muestra tu aplicación de autenticación.",
-    "verify": "Validar"
+    "verify": "Validar",
+    "qrScan": "¿Estás en un ordenador? Escanea este código QR con la aplicación de autenticación de tu teléfono.",
+    "qrAlt": "Código QR para añadir Goby a tu aplicación de autenticación",
+    "cantScan": "¿No puedes escanear? Introduce la clave a mano"
   },
   "lot": {
     "short": {

@@ -131,12 +131,15 @@
     "openAuthenticator": "Authenticator-app openen",
     "password": "Wachtwoord",
     "save": "Opslaan",
-    "secretText": "Of vul deze sleutel in de app in:",
+    "secretText": "Kies in de app ‘Sleutel invoeren’ en typ:",
     "submit": "Inloggen",
     "title": "Inloggen",
     "totpSetupText": "Beveilig je account: voeg Goby toe aan je authenticator-app (Google Authenticator, Microsoft Authenticator…) en vul de 6-cijferige code in die ze toont.",
     "totpText": "Vul de 6-cijferige code in die je authenticator-app toont.",
-    "verify": "Bevestigen"
+    "verify": "Bevestigen",
+    "qrScan": "Op een computer? Scan deze QR-code met de authenticator-app op je telefoon.",
+    "qrAlt": "QR-code om Goby toe te voegen aan je authenticator-app",
+    "cantScan": "Lukt scannen niet? Vul de sleutel met de hand in"
   },
   "lot": {
     "short": {

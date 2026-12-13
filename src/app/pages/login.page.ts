@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { DomSanitizer, type SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { LucideDynamicIcon } from '@lucide/angular';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService, type SignInStep } from '../core/auth.service';
+import { qrDataUrl } from '../core/qr';
 
 /**
  * Connexion du copropriétaire (mode « cognito ») : e-mail et mot de passe reçus dans l'invitation du syndic,
@@ -49,9 +51,22 @@ import { AuthService, type SignInStep } from '../core/auth.service';
           @case ('totpSetup') {
             <form class="form" (submit)="$event.preventDefault(); confirm()">
               <p class="hint">{{ 'login.totpSetupText' | translate }}</p>
-              <a class="btn white-outline block" [href]="uri()">{{ 'login.openAuthenticator' | translate }}</a>
-              <p class="hint small">{{ 'login.secretText' | translate }}</p>
-              <code class="secret">{{ secret() }}</code>
+              <div class="setup">
+                <!-- Sur téléphone : le bouton ajoute Goby à l'application d'authentification de cet appareil. -->
+                <a class="btn white-outline block open-app" [href]="uri()">{{ 'login.openAuthenticator' | translate }}</a>
+                <!-- Sur ordinateur : le QR code se scanne avec le téléphone (le bouton y est masqué). -->
+                @if (qr(); as src) {
+                  <figure class="qr">
+                    <img [src]="src" width="176" height="176" [alt]="'login.qrAlt' | translate" />
+                    <figcaption class="hint small">{{ 'login.qrScan' | translate }}</figcaption>
+                  </figure>
+                }
+              </div>
+              <details class="manual" [open]="!qr()">
+                <summary>{{ 'login.cantScan' | translate }}</summary>
+                <p class="hint small">{{ 'login.secretText' | translate }}</p>
+                <code class="secret">{{ secret() }}</code>
+              </details>
               <label class="field">
                 <span>{{ 'login.code' | translate }}</span>
                 <input class="input code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required [value]="code()" (input)="code.set($any($event.target).value)" />
@@ -89,7 +104,14 @@ import { AuthService, type SignInStep } from '../core/auth.service';
     .hint { font-size: 14px; line-height: 20px; color: var(--ink-2); }
     .hint.small { font-size: 12px; line-height: 17px; }
     .code { letter-spacing: 6px; font-size: 20px; text-align: center; }
-    .secret { background: var(--soft, #f4f5f7); padding: 10px 12px; border-radius: 12px; word-break: break-all; font-size: 13px; user-select: all; }
+    .secret { display: block; margin-top: 6px; background: var(--soft, #f4f5f7); padding: 10px 12px; border-radius: 12px; word-break: break-all; font-size: 13px; user-select: all; }
+    .setup { display: flex; flex-direction: column; gap: 14px; }
+    .open-app { justify-content: center; text-align: center; }
+    .qr { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+    .qr img { border: 1px solid var(--line); border-radius: 14px; padding: 8px; background: #fff; }
+    .manual summary { cursor: pointer; color: var(--primary); font-size: 14px; font-weight: 600; }
+    /* Ordinateur (souris) : le lien otpauth:// ne mène nulle part, on ne garde que le QR code. */
+    @media (hover: hover) and (pointer: fine) { .open-app { display: none; } }
     .white-outline { background: transparent; color: var(--primary); border: 1px solid var(--line); }
     .note-mfa { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 18px; color: var(--hero-sub); }
     .note-mfa svg { flex: none; margin-top: 1px; }
@@ -99,6 +121,7 @@ export class LoginPage {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly i18n = inject(TranslateService);
+  private readonly sanitizer = inject(DomSanitizer);
   protected readonly step = signal<{ kind: 'credentials' } | SignInStep>({ kind: 'credentials' });
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -106,6 +129,8 @@ export class LoginPage {
   protected readonly password = signal('');
   protected readonly newPassword = signal('');
   protected readonly code = signal('');
+  /** QR code de la clé TOTP, calculé dans le navigateur ; null tant qu'il n'existe pas (la clé reste affichée). */
+  protected readonly qr = signal<SafeUrl | null>(null);
 
   protected secret(): string {
     const s = this.step();
@@ -131,13 +156,26 @@ export class LoginPage {
     return this.run(() => this.auth.confirm(v));
   }
 
+  private async showQr(uri: string): Promise<void> {
+    this.qr.set(null);
+    try {
+      // data:image/svg+xml que nous venons de calculer nous-mêmes : sûr à afficher tel quel.
+      this.qr.set(this.sanitizer.bypassSecurityTrustUrl(await qrDataUrl(uri)));
+    } catch {
+      this.qr.set(null); // sans QR code, la clé à recopier reste visible
+    }
+  }
+
   private async run(fn: () => Promise<SignInStep>): Promise<void> {
     this.busy.set(true);
     this.error.set(null);
     try {
       const next = await fn();
       if (next.kind === 'done') void this.router.navigateByUrl('/');
-      else this.step.set(next);
+      else {
+        this.step.set(next);
+        if (next.kind === 'totpSetup') await this.showQr(next.uri);
+      }
     } catch (e) {
       this.error.set(this.message(e));
     } finally {
