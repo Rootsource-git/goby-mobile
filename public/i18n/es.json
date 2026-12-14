@@ -139,7 +139,8 @@
     "verify": "Validar",
     "qrScan": "¿Estás en un ordenador? Escanea este código QR con la aplicación de autenticación de tu teléfono.",
     "qrAlt": "Código QR para añadir Goby a tu aplicación de autenticación",
-    "cantScan": "¿No puedes escanear? Introduce la clave a mano"
+    "cantScan": "¿No puedes escanear? Introduce la clave a mano",
+    "restart": "Volver al inicio de sesión"
   },
   "lot": {
     "short": {
@@ -326,5 +327,10 @@
     "start": "Empezar",
     "title": "Bienvenido a su residencia",
     "yourLot": "Su lote"
+  },
+  "noLot": {
+    "title": "Ninguna vivienda está vinculada a esta cuenta",
+    "text": "El espacio de residentes es para propietarios y ocupantes invitados por su administrador. Para acceder, pida a su administrador que le invite desde la ficha de su vivienda.",
+    "manager": "¿Gestiona edificios? Inicie sesión en el espacio de gestión de Goby, desde un ordenador."
   }
 }

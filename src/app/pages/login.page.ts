@@ -87,6 +87,10 @@ import { qrDataUrl } from '../core/qr';
         }
         @if (error()) {
           <p class="error-box" role="alert">{{ error() }}</p>
+          @if (expired() && step().kind !== 'credentials') {
+            <!-- Délai dépassé : retour direct au début, sans recharger (rapport de test du 13 décembre 2026, n° 01). -->
+            <button type="button" class="btn block" (click)="restart()">{{ 'login.restart' | translate }}</button>
+          }
         }
       </div>
       <p class="note-mfa"><svg lucideIcon="shield" [size]="16"></svg>{{ 'login.mfaNotice' | translate }}</p>
@@ -125,6 +129,7 @@ export class LoginPage {
   protected readonly step = signal<{ kind: 'credentials' } | SignInStep>({ kind: 'credentials' });
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
+  protected readonly expired = signal(false);
   protected readonly email = signal('');
   protected readonly password = signal('');
   protected readonly newPassword = signal('');
@@ -166,6 +171,17 @@ export class LoginPage {
     }
   }
 
+  /** Retour à l'écran de connexion : l'e-mail reste rempli, le reste est effacé. */
+  protected restart(): void {
+    this.step.set({ kind: 'credentials' });
+    this.password.set('');
+    this.newPassword.set('');
+    this.code.set('');
+    this.qr.set(null);
+    this.error.set(null);
+    this.expired.set(false);
+  }
+
   private async run(fn: () => Promise<SignInStep>): Promise<void> {
     this.busy.set(true);
     this.error.set(null);
@@ -178,6 +194,8 @@ export class LoginPage {
       }
     } catch (e) {
       this.error.set(this.message(e));
+      const err = e as { name?: string; message?: string } | null;
+      this.expired.set(err?.name === 'NotAuthorizedException' && (err.message ?? '').toLowerCase().includes('session') && !(err.message ?? '').toLowerCase().includes('temporary password'));
     } finally {
       this.busy.set(false);
     }

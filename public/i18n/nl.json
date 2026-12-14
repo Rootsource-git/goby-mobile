@@ -139,7 +139,8 @@
     "verify": "Bevestigen",
     "qrScan": "Op een computer? Scan deze QR-code met de authenticator-app op je telefoon.",
     "qrAlt": "QR-code om Goby toe te voegen aan je authenticator-app",
-    "cantScan": "Lukt scannen niet? Vul de sleutel met de hand in"
+    "cantScan": "Lukt scannen niet? Vul de sleutel met de hand in",
+    "restart": "Terug naar aanmelden"
   },
   "lot": {
     "short": {
@@ -326,5 +327,10 @@
     "start": "Beginnen",
     "title": "Welkom in uw residentie",
     "yourLot": "Uw kavel"
+  },
+  "noLot": {
+    "title": "Er is geen woning aan dit account gekoppeld",
+    "text": "De bewonersruimte is voor eigenaars en bewoners die door hun syndicus zijn uitgenodigd. Vraag uw syndicus u uit te nodigen vanaf de fiche van uw woning.",
+    "manager": "Beheert u gebouwen? Meld u dan aan in de beheerdersruimte van Goby, op een computer."
   }
 }

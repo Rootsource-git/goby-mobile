@@ -139,7 +139,8 @@
     "verify": "Valider",
     "qrScan": "Sur un ordinateur ? Scannez ce QR code avec l’application d’authentification de votre téléphone.",
     "qrAlt": "QR code pour ajouter Goby à votre application d’authentification",
-    "cantScan": "Impossible de scanner ? Saisir la clé à la main"
+    "cantScan": "Impossible de scanner ? Saisir la clé à la main",
+    "restart": "Revenir à la connexion"
   },
   "lot": {
     "short": {
@@ -326,5 +327,10 @@
     "start": "Commencer",
     "title": "Bienvenue dans votre résidence",
     "yourLot": "Votre lot"
+  },
+  "noLot": {
+    "title": "Aucun logement n’est rattaché à ce compte",
+    "text": "L’espace résident sert aux copropriétaires et occupants invités par leur syndic. Pour y accéder, demandez à votre syndic de vous inviter depuis la fiche de votre logement.",
+    "manager": "Vous gérez des immeubles ? Connectez-vous plutôt à l’espace gestionnaire de Goby, sur ordinateur."
   }
 }

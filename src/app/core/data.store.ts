@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, resource } from '@angular/core';
-import { ApiService } from './api.service';
+import { ApiError, ApiService } from './api.service';
 import { AuthService } from './auth.service';
 import { LanguageService } from './language.service';
 import type { Account, AgendaEvent, Announcement, BuildingInfo, Contacts, Expenses, OwnerMe, Report, SharedDoc } from './models';
@@ -17,6 +17,16 @@ export class DataStore {
   readonly me = resource({
     params: () => (this.auth.signedIn() ? true : undefined),
     loader: () => this.api.get<OwnerMe>('/owner/me'),
+  });
+
+  /**
+   * Compte connecté sans logement (un gestionnaire, ou un copropriétaire dont le lot a été retiré) : l'API répond
+   * 403 OWNER_ONLY ou 404, ce n'est pas une panne de réseau (rapport de test du 13 décembre 2026, n° 90).
+   */
+  readonly noLot = computed(() => {
+    if (this.me.status() !== 'error') return false;
+    const e = this.me.error();
+    return e instanceof ApiError && (e.code === 'OWNER_ONLY' || e.status === 404);
   });
 
   /** Fiche courante, sans lever d'erreur quand le chargement a échoué. */
