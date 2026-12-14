@@ -1,3 +1,5 @@
+import { PasswordRulesComponent } from '../ui/password-rules';
+import { passwordOk } from '../core/password-rules';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { DomSanitizer, type SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -12,7 +14,7 @@ import { qrDataUrl } from '../core/qr';
  */
 @Component({
   selector: 'app-login',
-  imports: [LucideDynamicIcon, TranslatePipe],
+  imports: [LucideDynamicIcon, TranslatePipe, PasswordRulesComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="wrap">
@@ -23,6 +25,48 @@ import { qrDataUrl } from '../core/qr';
       <h1>{{ 'login.title' | translate }}</h1>
 
       <div class="card">
+        @if (recovery() === 'request') {
+          <!-- Mot de passe oublié (rapport de test du 13 décembre 2026, n° 83). -->
+          <form class="form" (submit)="$event.preventDefault(); sendResetCode()">
+            <h2>{{ 'login.reset.title' | translate }}</h2>
+            <p class="hint">{{ 'login.reset.requestText' | translate }}</p>
+            <label class="field">
+              <span>{{ 'login.email' | translate }}</span>
+              <input class="input" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" required [value]="email()" (input)="email.set($any($event.target).value)" />
+            </label>
+            <button class="btn block" [disabled]="busy() || !email().trim()">{{ 'login.reset.send' | translate }}</button>
+            <button type="button" class="link" (click)="restart()">{{ 'login.restart' | translate }}</button>
+          </form>
+        } @else if (recovery() === 'confirm') {
+          <form class="form" (submit)="$event.preventDefault(); saveNewPassword()">
+            <h2>{{ 'login.reset.title' | translate }}</h2>
+            <p class="ok-box" role="status">{{ 'login.reset.sent' | translate: { email: email().trim() } }}</p>
+            <label class="field">
+              <span>{{ 'login.reset.code' | translate }}</span>
+              <input class="input code" name="code" inputmode="numeric" autocomplete="one-time-code" required [value]="code()" (input)="code.set(digits($any($event.target).value)); $any($event.target).value = code()" />
+            </label>
+            <label class="field">
+              <span>{{ 'login.newPassword' | translate }}</span>
+              <input class="input" name="newPassword" type="password" autocomplete="new-password" required [value]="newPassword()" (input)="newPassword.set($any($event.target).value)" />
+            </label>
+            <app-password-rules [value]="newPassword()" />
+            <label class="field">
+              <span>{{ 'login.reset.repeat' | translate }}</span>
+              <input class="input" name="newPassword2" type="password" autocomplete="new-password" required [value]="newPassword2()" (input)="newPassword2.set($any($event.target).value)" />
+            </label>
+            @if (newPassword2() && newPassword2() !== newPassword()) {
+              <p class="hint small bad">{{ 'login.reset.mismatch' | translate }}</p>
+            }
+            <button class="btn block" [disabled]="busy() || code().length !== 6 || !passwordOk(newPassword()) || newPassword() !== newPassword2()">{{ 'login.reset.save' | translate }}</button>
+            <div class="links">
+              <button type="button" class="link" [disabled]="busy()" (click)="sendResetCode()">{{ 'login.reset.resend' | translate }}</button>
+              <button type="button" class="link" (click)="restart()">{{ 'login.restart' | translate }}</button>
+            </div>
+          </form>
+        } @else {
+        @if (resetDone()) {
+          <p class="ok-box" role="status">{{ 'login.reset.done' | translate }}</p>
+        }
         @switch (step().kind) {
           @case ('credentials') {
             <form class="form" (submit)="$event.preventDefault(); submit()">
@@ -35,6 +79,7 @@ import { qrDataUrl } from '../core/qr';
                 <span>{{ 'login.password' | translate }}</span>
                 <input class="input" name="password" type="password" autocomplete="current-password" required [value]="password()" (input)="password.set($any($event.target).value)" />
               </label>
+              <button type="button" class="link forgot" (click)="forgot()">{{ 'login.reset.link' | translate }}</button>
               <button class="btn block" [disabled]="busy() || !email() || !password()">{{ 'login.submit' | translate }}</button>
             </form>
           }
@@ -45,7 +90,8 @@ import { qrDataUrl } from '../core/qr';
                 <span>{{ 'login.newPassword' | translate }}</span>
                 <input class="input" name="newPassword" type="password" autocomplete="new-password" minlength="12" required [value]="newPassword()" (input)="newPassword.set($any($event.target).value)" />
               </label>
-              <button class="btn block" [disabled]="busy() || newPassword().length < 12">{{ 'login.save' | translate }}</button>
+              <app-password-rules [value]="newPassword()" />
+              <button class="btn block" [disabled]="busy() || !passwordOk(newPassword())">{{ 'login.save' | translate }}</button>
             </form>
           }
           @case ('totpSetup') {
@@ -85,6 +131,7 @@ import { qrDataUrl } from '../core/qr';
             </form>
           }
         }
+        }
         @if (error()) {
           <p class="error-box" role="alert">{{ error() }}</p>
           @if (expired() && step().kind !== 'credentials') {
@@ -107,6 +154,12 @@ import { qrDataUrl } from '../core/qr';
     .field span { font-size: 13px; font-weight: 600; color: var(--ink-2); }
     .hint { font-size: 14px; line-height: 20px; color: var(--ink-2); }
     .hint.small { font-size: 12px; line-height: 17px; }
+    .hint.bad { color: var(--rose-ink); }
+    .card h2 { margin: 0; font-size: 18px; }
+    .link { border: 0; background: none; padding: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--primary-2); cursor: pointer; align-self: center; }
+    .link.forgot { align-self: flex-end; margin-top: -4px; }
+    .links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .ok-box { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--mint); color: var(--mint-ink); font-size: 14px; line-height: 20px; }
     .code { letter-spacing: 6px; font-size: 20px; text-align: center; }
     .secret { display: block; margin-top: 6px; background: var(--soft, #f4f5f7); padding: 10px 12px; border-radius: 12px; word-break: break-all; font-size: 13px; user-select: all; }
     .setup { display: flex; flex-direction: column; gap: 14px; }
@@ -130,6 +183,10 @@ export class LoginPage {
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly expired = signal(false);
+  protected readonly recovery = signal<'request' | 'confirm' | null>(null);
+  protected readonly resetDone = signal(false);
+  protected readonly newPassword2 = signal('');
+  protected readonly passwordOk = passwordOk;
   protected readonly email = signal('');
   protected readonly password = signal('');
   protected readonly newPassword = signal('');
@@ -152,6 +209,7 @@ export class LoginPage {
   }
 
   protected submit(): Promise<void> {
+    this.resetDone.set(false);
     return this.run(() => this.auth.signIn(this.email(), this.password()));
   }
 
@@ -171,8 +229,51 @@ export class LoginPage {
     }
   }
 
+  protected digits(v: string): string {
+    return (v ?? '').replace(/\D/g, '').slice(0, 6);
+  }
+
+  protected forgot(): void {
+    this.error.set(null);
+    this.resetDone.set(false);
+    this.recovery.set('request');
+  }
+
+  protected async sendResetCode(): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await this.auth.requestPasswordReset(this.email());
+      this.code.set('');
+      this.recovery.set('confirm');
+    } catch (e) {
+      this.error.set(this.message(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async saveNewPassword(): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await this.auth.confirmPasswordReset(this.email(), this.code(), this.newPassword());
+      this.restart();
+      this.resetDone.set(true);
+    } catch (e) {
+      // Ici le code vient de l'e-mail, pas de l'application d'authentification.
+      const name = (e as { name?: string } | null)?.name;
+      this.error.set(name === 'CodeMismatchException' ? this.i18n.instant('login.reset.badCode') : name === 'ExpiredCodeException' ? this.i18n.instant('login.reset.expiredCode') : this.message(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
   /** Retour à l'écran de connexion : l'e-mail reste rempli, le reste est effacé. */
   protected restart(): void {
+    this.recovery.set(null);
+    this.resetDone.set(false);
+    this.newPassword2.set('');
     this.step.set({ kind: 'credentials' });
     this.password.set('');
     this.newPassword.set('');
@@ -207,6 +308,8 @@ export class LoginPage {
     const text = ((e as { message?: string } | null)?.message ?? '').toLowerCase();
     if (name === 'NotAuthorizedException' && text.includes('temporary password has expired')) return this.i18n.instant('login.errors.tempExpired');
     if (name === 'NotAuthorizedException' && text.includes('session')) return this.i18n.instant('login.errors.session');
+    // Mot de passe oublié sur un compte jamais activé (mot de passe provisoire pas encore changé).
+    if ((name === 'NotAuthorizedException' && text.includes('cannot be reset')) || (name === 'InvalidParameterException' && text.includes('verified'))) return this.i18n.instant('login.errors.notActivated');
     const known: Record<string, string> = {
       NotAuthorizedException: 'login.errors.credentials',
       UserNotFoundException: 'login.errors.credentials',

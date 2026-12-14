@@ -106,6 +106,18 @@ export class AuthService {
     }
   }
 
+  /** Mot de passe oublié, étape 1 : Cognito envoie un code à 6 chiffres (même réponse pour une adresse inconnue). */
+  async requestPasswordReset(email: string): Promise<void> {
+    const a = await this.auth();
+    await a.resetPassword({ username: email.trim() });
+  }
+
+  /** Mot de passe oublié, étape 2 : code reçu par e-mail et nouveau mot de passe ; la connexion suit, avec la double vérification. */
+  async confirmPasswordReset(email: string, code: string, newPassword: string): Promise<void> {
+    const a = await this.auth();
+    await a.confirmResetPassword({ username: email.trim(), confirmationCode: code.trim(), newPassword });
+  }
+
   async signOut(): Promise<void> {
     if (this.mode() === 'cognito') {
       try {

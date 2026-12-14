@@ -122,7 +122,8 @@
       "password": "Dit wachtwoord voldoet niet aan de vereiste regels.",
       "session": "Het inloggen duurde te lang. Begin opnieuw.",
       "tempExpired": "Je tijdelijke wachtwoord is verlopen (7 dagen). Vraag je syndicus om een nieuwe uitnodiging.",
-      "tooMany": "Te veel pogingen. Wacht enkele minuten en probeer opnieuw."
+      "tooMany": "Te veel pogingen. Wacht enkele minuten en probeer opnieuw.",
+      "notActivated": "Dit account is nog niet geactiveerd. Meld u aan met het tijdelijke wachtwoord uit de uitnodigingsmail; is het verlopen, vraag dan een nieuwe uitnodiging."
     },
     "intro": "Vul het e-mailadres en het tijdelijke wachtwoord uit de uitnodiging van je syndicus in.",
     "mfaNotice": "Om je gegevens te beschermen, vraagt het inloggen een code uit je authenticator-app.",
@@ -140,7 +141,22 @@
     "qrScan": "Op een computer? Scan deze QR-code met de authenticator-app op je telefoon.",
     "qrAlt": "QR-code om Goby toe te voegen aan je authenticator-app",
     "cantScan": "Lukt scannen niet? Vul de sleutel met de hand in",
-    "restart": "Terug naar aanmelden"
+    "restart": "Terug naar aanmelden",
+    "reset": {
+      "link": "Wachtwoord vergeten?",
+      "title": "Nieuw wachtwoord",
+      "requestText": "Vul het e-mailadres van uw account in. We sturen er een code van 6 cijfers naartoe om een nieuw wachtwoord te kiezen.",
+      "send": "Code ontvangen",
+      "sent": "Als er een Goby-account bestaat voor {{email}}, is er zojuist een code van 6 cijfers naartoe gestuurd. Hij blijft een uur geldig. Kijk ook bij ongewenste e-mail.",
+      "code": "Code ontvangen per e-mail",
+      "repeat": "Typ het nieuwe wachtwoord opnieuw",
+      "mismatch": "De twee wachtwoorden zijn niet gelijk.",
+      "save": "Nieuw wachtwoord opslaan",
+      "resend": "Nieuwe code sturen",
+      "done": "Wachtwoord gewijzigd. Meld u aan met het nieuwe: uw authenticatie-app vraagt daarna zoals gewoonlijk om zijn code.",
+      "badCode": "Deze code klopt niet. Neem de 6 cijfers uit de laatste e-mail over.",
+      "expiredCode": "Deze code is verlopen. Klik op „Nieuwe code sturen”."
+    }
   },
   "lot": {
     "short": {
@@ -332,5 +348,17 @@
     "title": "Er is geen woning aan dit account gekoppeld",
     "text": "De bewonersruimte is voor eigenaars en bewoners die door hun syndicus zijn uitgenodigd. Vraag uw syndicus u uit te nodigen vanaf de fiche van uw woning.",
     "manager": "Beheert u gebouwen? Meld u dan aan in de beheerdersruimte van Goby, op een computer."
+  },
+  "password": {
+    "rulesLabel": "Wachtwoordregels",
+    "met": "voldaan",
+    "missing": "ontbreekt",
+    "rules": {
+      "length": "minstens 12 tekens",
+      "lower": "een kleine letter",
+      "upper": "een hoofdletter",
+      "digit": "een cijfer",
+      "symbol": "een symbool (bijvoorbeeld - ! ? @)"
+    }
   }
 }

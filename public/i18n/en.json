@@ -122,7 +122,8 @@
       "password": "This password does not meet the required rules.",
       "session": "Signing in took too long. Please start again.",
       "tempExpired": "Your temporary password has expired (7 days). Ask your property manager for a new invitation.",
-      "tooMany": "Too many attempts. Wait a few minutes before trying again."
+      "tooMany": "Too many attempts. Wait a few minutes before trying again.",
+      "notActivated": "This account is not activated yet. Sign in with the temporary password from the invitation email; if it has expired, ask for a new invitation."
     },
     "intro": "Enter the email address and temporary password from your property manager’s invitation.",
     "mfaNotice": "To protect your data, signing in asks for a code from your authenticator app.",
@@ -140,7 +141,22 @@
     "qrScan": "On a computer? Scan this QR code with the authenticator app on your phone.",
     "qrAlt": "QR code to add Goby to your authenticator app",
     "cantScan": "Can’t scan? Enter the key by hand",
-    "restart": "Back to sign-in"
+    "restart": "Back to sign-in",
+    "reset": {
+      "link": "Forgot your password?",
+      "title": "New password",
+      "requestText": "Enter your account’s email address. We will send a 6-digit code there so you can choose a new password.",
+      "send": "Get a code",
+      "sent": "If a Goby account exists for {{email}}, a 6-digit code has just been sent to it. It is valid for one hour. Check your spam folder too.",
+      "code": "Code received by email",
+      "repeat": "Type the new password again",
+      "mismatch": "The two passwords are not the same.",
+      "save": "Save the new password",
+      "resend": "Send a new code",
+      "done": "Password changed. Sign in with the new one: your authenticator app will then ask for its code, as usual.",
+      "badCode": "This code does not match. Copy the 6 digits from the latest email.",
+      "expiredCode": "This code has expired. Click “Send a new code”."
+    }
   },
   "lot": {
     "short": {
@@ -332,5 +348,17 @@
     "title": "No unit is linked to this account",
     "text": "The resident space is for owners and occupants invited by their property manager. To get in, ask your manager to invite you from your unit’s record.",
     "manager": "Do you manage buildings? Sign in to the Goby manager space instead, on a computer."
+  },
+  "password": {
+    "rulesLabel": "Password rules",
+    "met": "met",
+    "missing": "missing",
+    "rules": {
+      "length": "at least 12 characters",
+      "lower": "a lowercase letter",
+      "upper": "an uppercase letter",
+      "digit": "a digit",
+      "symbol": "a symbol (for example - ! ? @)"
+    }
   }
 }

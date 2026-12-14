@@ -122,7 +122,8 @@
       "password": "Ce mot de passe ne respecte pas les règles demandées.",
       "session": "La connexion a pris trop de temps. Recommencez depuis le début.",
       "tempExpired": "Votre mot de passe provisoire a expiré (7 jours). Demandez une nouvelle invitation à votre syndic.",
-      "tooMany": "Trop d’essais. Patientez quelques minutes avant de réessayer."
+      "tooMany": "Trop d’essais. Patientez quelques minutes avant de réessayer.",
+      "notActivated": "Ce compte n’est pas encore activé. Connectez-vous avec le mot de passe provisoire reçu dans l’e-mail d’invitation ; s’il a expiré, demandez une nouvelle invitation."
     },
     "intro": "Saisissez l’adresse e-mail et le mot de passe provisoire reçus dans l’invitation de votre syndic.",
     "mfaNotice": "Pour protéger vos données, la connexion demande un code de votre application d’authentification.",
@@ -140,7 +141,22 @@
     "qrScan": "Sur un ordinateur ? Scannez ce QR code avec l’application d’authentification de votre téléphone.",
     "qrAlt": "QR code pour ajouter Goby à votre application d’authentification",
     "cantScan": "Impossible de scanner ? Saisir la clé à la main",
-    "restart": "Revenir à la connexion"
+    "restart": "Revenir à la connexion",
+    "reset": {
+      "link": "Mot de passe oublié ?",
+      "title": "Nouveau mot de passe",
+      "requestText": "Saisissez l’adresse e-mail de votre compte. Nous y envoyons un code à 6 chiffres pour choisir un nouveau mot de passe.",
+      "send": "Recevoir un code",
+      "sent": "Si un compte Goby existe pour {{email}}, un code à 6 chiffres vient d’y être envoyé. Il reste valable une heure. Pensez à regarder dans les courriers indésirables.",
+      "code": "Code reçu par e-mail",
+      "repeat": "Retapez le nouveau mot de passe",
+      "mismatch": "Les deux mots de passe ne sont pas identiques.",
+      "save": "Enregistrer le nouveau mot de passe",
+      "resend": "Renvoyer un code",
+      "done": "Mot de passe changé. Connectez-vous avec le nouveau : votre application d’authentification vous demandera ensuite son code, comme d’habitude.",
+      "badCode": "Ce code ne correspond pas. Recopiez les 6 chiffres du dernier e-mail reçu.",
+      "expiredCode": "Ce code a expiré. Cliquez sur « Renvoyer un code »."
+    }
   },
   "lot": {
     "short": {
@@ -332,5 +348,17 @@
     "title": "Aucun logement n’est rattaché à ce compte",
     "text": "L’espace résident sert aux copropriétaires et occupants invités par leur syndic. Pour y accéder, demandez à votre syndic de vous inviter depuis la fiche de votre logement.",
     "manager": "Vous gérez des immeubles ? Connectez-vous plutôt à l’espace gestionnaire de Goby, sur ordinateur."
+  },
+  "password": {
+    "rulesLabel": "Règles du mot de passe",
+    "met": "respectée",
+    "missing": "manquante",
+    "rules": {
+      "length": "12 caractères au moins",
+      "lower": "une minuscule",
+      "upper": "une majuscule",
+      "digit": "un chiffre",
+      "symbol": "un symbole (par exemple - ! ? @)"
+    }
   }
 }
