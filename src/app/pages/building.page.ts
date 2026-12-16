@@ -377,7 +377,13 @@ export class BuildingPage {
   }
 
   protected kind(d: SharedDoc): string {
-    return d.mime === 'application/pdf' ? 'PDF' : d.mime.startsWith('image/') ? 'Image' : (d.mime.split('/').pop() ?? '').toUpperCase().slice(0, 4);
+    // Un Word ou un Excel porte son vrai nom (rapport de test, n° 57).
+    const m = d.mime.toLowerCase();
+    if (m === 'application/pdf') return 'PDF';
+    if (m.includes('wordprocessingml') || m === 'application/msword') return 'Word';
+    if (m.includes('spreadsheetml') || m === 'application/vnd.ms-excel' || m === 'text/csv') return 'Excel';
+    if (m.startsWith('image/')) return 'Image';
+    return (m.split('/').pop() ?? '').toUpperCase().slice(0, 4);
   }
 
   protected size(bytes: number): string {
