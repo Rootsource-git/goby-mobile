@@ -156,7 +156,8 @@
       "done": "Mot de passe changé. Connectez-vous avec le nouveau : votre application d’authentification vous demandera ensuite son code, comme d’habitude.",
       "badCode": "Ce code ne correspond pas. Recopiez les 6 chiffres du dernier e-mail reçu.",
       "expiredCode": "Ce code a expiré. Cliquez sur « Renvoyer un code »."
-    }
+    },
+    "codeDigits": "Saisissez les six chiffres de votre code : les lettres et les autres signes ne sont pas gardés."
   },
   "lot": {
     "short": {

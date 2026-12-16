@@ -156,7 +156,8 @@
       "done": "Wachtwoord gewijzigd. Meld u aan met het nieuwe: uw authenticatie-app vraagt daarna zoals gewoonlijk om zijn code.",
       "badCode": "Deze code klopt niet. Neem de 6 cijfers uit de laatste e-mail over.",
       "expiredCode": "Deze code is verlopen. Klik op „Nieuwe code sturen”."
-    }
+    },
+    "codeDigits": "Vul de zes cijfers van uw code in: letters en andere tekens worden niet bewaard."
   },
   "lot": {
     "short": {

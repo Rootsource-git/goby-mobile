@@ -156,7 +156,8 @@
       "done": "Contraseña cambiada. Inicie sesión con la nueva: su aplicación de autenticación le pedirá luego su código, como siempre.",
       "badCode": "Este código no coincide. Copie las 6 cifras del último correo.",
       "expiredCode": "Este código ha caducado. Pulse «Enviar otro código»."
-    }
+    },
+    "codeDigits": "Introduzca las seis cifras de su código: las letras y otros signos no se conservan."
   },
   "lot": {
     "short": {

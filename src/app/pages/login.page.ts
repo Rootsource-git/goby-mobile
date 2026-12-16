@@ -115,7 +115,11 @@ import { qrDataUrl } from '../core/qr';
               </details>
               <label class="field">
                 <span>{{ 'login.code' | translate }}</span>
-                <input class="input code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required [value]="code()" (input)="code.set($any($event.target).value)" />
+                <input class="input code" name="code" inputmode="numeric" autocomplete="one-time-code" required [value]="code()" (input)="onCode($event)" />
+                @if (codeNote()) {
+                  <!-- Des lettres tapées ou collées : on le dit (rapport de test, n° 03). -->
+                  <span class="hint small bad">{{ 'login.codeDigits' | translate }}</span>
+                }
               </label>
               <button class="btn block" [disabled]="busy() || code().trim().length !== 6">{{ 'login.verify' | translate }}</button>
             </form>
@@ -125,7 +129,11 @@ import { qrDataUrl } from '../core/qr';
               <p class="hint">{{ 'login.totpText' | translate }}</p>
               <label class="field">
                 <span>{{ 'login.code' | translate }}</span>
-                <input class="input code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required [value]="code()" (input)="code.set($any($event.target).value)" />
+                <input class="input code" name="code" inputmode="numeric" autocomplete="one-time-code" required [value]="code()" (input)="onCode($event)" />
+                @if (codeNote()) {
+                  <!-- Des lettres tapées ou collées : on le dit (rapport de test, n° 03). -->
+                  <span class="hint small bad">{{ 'login.codeDigits' | translate }}</span>
+                }
               </label>
               <button class="btn block" [disabled]="busy() || code().trim().length !== 6">{{ 'login.verify' | translate }}</button>
             </form>
@@ -227,6 +235,16 @@ export class LoginPage {
     } catch {
       this.qr.set(null); // sans QR code, la clé à recopier reste visible
     }
+  }
+
+  protected readonly codeNote = signal(false);
+
+  protected onCode(ev: Event): void {
+    const el = ev.target as HTMLInputElement;
+    const raw = el.value.replace(/\s/g, '');
+    this.code.set(this.digits(raw));
+    this.codeNote.set(/\D/.test(raw) || raw.length > 6);
+    el.value = this.code();
   }
 
   protected digits(v: string): string {

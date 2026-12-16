@@ -156,7 +156,8 @@
       "done": "Password changed. Sign in with the new one: your authenticator app will then ask for its code, as usual.",
       "badCode": "This code does not match. Copy the 6 digits from the latest email.",
       "expiredCode": "This code has expired. Click “Send a new code”."
-    }
+    },
+    "codeDigits": "Enter the six digits of your code: letters and other characters are not kept."
   },
   "lot": {
     "short": {
