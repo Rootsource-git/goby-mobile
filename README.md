@@ -62,7 +62,7 @@ npm run android    # build, copie dans android/, ouvre Android Studio
 
 - **Connexion** (mode `cognito`) : le syndic crée le compte du copropriétaire avec `infra/terraform/scripts/invite-owner.sh` (dépôt `goby`). Cognito envoie par e-mail un mot de passe provisoire. Dans l'application : « J'ai reçu mon invitation : me connecter » (`/connexion`), puis mot de passe personnel (12 caractères, majuscule, minuscule, chiffre, symbole) et double authentification par application d'authentification, comme le back-office. La session dure 90 jours. Le jeton porte `custom:role = coproprietaire`, `custom:buildings = <immeuble>` et `custom:lotId = <lot>`. L'invitation par code à usage unique (WhatsApp ou e-mail, sans mot de passe) reste à venir.
 - **Appels à l'API** : sur téléphone (iOS et Android), l'application appelle l'API par **CapacitorHttp**, depuis le code natif, sans CORS. API Gateway refuse l'origine `capacitor://localhost` de la coque iOS. Sur le web (PWA), `fetch` classique : l'API autorise l'origine du site copropriétaires.
-- **Hébergement de la PWA** : `npm run build`, puis `infra/terraform/scripts/deploy-site.sh <dev|prod> owners ../goby-mobile/dist/goby-mobile/browser` depuis le dépôt `goby`. Le `config.json` du site est écrit par Terraform.
+- **Hébergement de la PWA** : `npm run build`, puis `infra/terraform/scripts/deploy-site.sh <dev|prod> owners ../goby-mobile/dist/goby-mobile/browser` depuis le dépôt `goby`. Le `config.json` du site est écrit par Terraform. Adresse de développement : https://residents.dev.goby.ma.
 - **Coques iOS et Android** : remplacer `public/config.json` par la sortie Terraform `owners_app_config` avant `npm run ios` ou `npm run android`.
 
 ## Traductions
